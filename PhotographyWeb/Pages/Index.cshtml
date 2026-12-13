@@ -258,131 +258,837 @@
     <div class="row justify-content-center">
         <div class="col-xl-10 col-lg-11">
             <div class="row g-5 align-items-start">
+                <!-- Contact Information -->
                 <div class="col-md-5">
-                    <h3 class="fw-bold mb-4 text-dark" style="letter-spacing: -0.5px; font-size: 1.65rem;">Contact Us</h3>
 
-                    <div class="mb-4">
-                        <label class="text-uppercase text-muted fw-bold d-block mb-1" style="letter-spacing: 1.2px; font-size: 0.75rem;">Address</label>
-                        <p class="text-secondary fs-5 d-flex align-items-center gap-2">
-                            <i class="bi bi-geo-alt text-dark fs-6"></i> Bangalore, Karnataka, India
-                        </p>
+                    <div class="text-uppercase text-muted fw-bold mb-2"
+                         style="letter-spacing: 2px; font-size: 0.75rem;">
+
+                        Contact Us
+
                     </div>
 
-                    <div class="mb-4">
-                        <label class="text-uppercase text-muted fw-bold d-block mb-1" style="letter-spacing: 1.2px; font-size: 0.75rem;">Phone</label>
-                        <p class="text-secondary fs-5 d-flex align-items-center gap-2">
-                            <i class="bi bi-telephone text-dark fs-6"></i> +91 9876543210
-                        </p>
-                    </div>
+                    <!-- Heading -->
+                    <h2 class="fw-bold text-dark mb-3"
+                        style="font-size: 2.2rem; letter-spacing: -0.8px; line-height: 1.3;">
 
-                    <div class="mb-4">
-                        <label class="text-uppercase text-muted fw-bold d-block mb-1" style="letter-spacing: 1.2px; font-size: 0.75rem;">Email</label>
-                        <p class="text-secondary fs-5 d-flex align-items-center gap-2">
-                            <i class="bi bi-envelope text-dark fs-6"></i> photography@example.com
-                        </p>
-                    </div>
+                        Tell us what you're planning.
 
-                    <div class="mb-2">
-                        <label class="text-uppercase text-muted fw-bold d-block mb-2" style="letter-spacing: 1.2px; font-size: 0.75rem;">Connect with me on Social</label>
-                        <div class="d-flex gap-3">
-                            <a href="https://instagram.com/yourprofile" target="_blank" class="text-dark opacity-75 text-decoration-none fs-4 transition-all-hover" title="Instagram">
-                                <i class="bi bi-instagram"></i>
-                            </a>
-                            <a href="https://facebook.com/yourprofile" target="_blank" class="text-dark opacity-75 text-decoration-none fs-4 transition-all-hover" title="Facebook">
-                                <i class="bi bi-facebook"></i>
-                            </a>
+                    </h2>
+
+                    <!-- Description -->
+                    <p class="text-secondary mb-5"
+                       style="font-size: 1.05rem; line-height: 1.8;">
+
+                        Share the essentials and the form will prepare a
+                        WhatsApp message with your details — nothing is sent
+                        until you review it.
+
+                    </p>
+
+                    <!-- WhatsApp -->
+                    <div class="mb-5">
+
+                        <div class="text-uppercase text-muted fw-bold mb-2"
+                             style="letter-spacing: 2px; font-size: 0.75rem;">
+
+                            WhatsApp
+
                         </div>
+
+                        <a href="https://wa.me/919113669561"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-dark text-decoration-none fw-semibold d-block mb-2"
+                           style="font-size: 1.4rem;">
+
+                            +91 91136 69561
+
+                        </a>
+
+                        <p class="text-secondary mb-0"
+                           style="font-size: 0.95rem; line-height: 1.7;">
+
+                            Fastest for quick questions about dates,
+                            coverage and academy courses.
+
+                        </p>
+
                     </div>
+
+                    <!-- Instagram -->
+                    <div class="mb-5">
+
+                        <div class="text-uppercase text-muted fw-bold mb-2"
+                             style="letter-spacing: 2px; font-size: 0.75rem;">
+
+                            Instagram
+
+                        </div>
+
+                        <a href="https://www.instagram.com/svm_photography/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-dark text-decoration-none fw-semibold"
+                           style="font-size: 1.3rem;">
+
+                            @@svm_photography
+
+                        </a>
+
+                    </div>
+
+                    <!-- Studio -->
+                    <div class="mb-4">
+
+                        <div class="text-uppercase text-muted fw-bold mb-2"
+                             style="letter-spacing: 2px; font-size: 0.75rem;">
+
+                            Studio
+
+                        </div>
+
+                        <p class="text-dark fw-medium mb-2"
+                           style="font-size: 1.1rem;">
+
+                            Bangalore, Karnataka, India
+
+                        </p>
+
+                        <p class="text-secondary mb-0"
+                           style="font-size: 0.95rem; line-height: 1.7;">
+
+                            Studio sessions and on-location shoots are
+                            planned directly with clients.
+
+                        </p>
+
+                    </div>
+
                 </div>
 
                 <div class="col-md-7 border-start-md ps-md-5" style="border-color: rgba(0,0,0,0.08) !important;">
-                    <form method="post" id="portfolioContactForm">
-                        <div class="mb-4">
-                            <label class="form-label text-secondary small mb-1" style="font-size: 0.85rem;">Your Name (required)</label>
-                            <input type="text" name="clientName" class="form-control custom-minimal-input py-2" required style="font-size: 1rem;" />
+
+
+                    <form id="portfolioContactForm">
+
+                        <div id="formError"
+                             class="text-danger small mb-3"
+                             role="alert"
+                             hidden>
                         </div>
 
-                        <div class="mb-4">
-                            <label class="form-label text-secondary small mb-1" style="font-size: 0.85rem;">Your Email (required)</label>
-                            <input type="email" name="clientEmail" class="form-control custom-minimal-input py-2" required style="font-size: 1rem;" />
+                        <!-- Full Name and Phone Number -->
+                        <div class="row">
+
+                            <!-- Full Name -->
+                            <div class="col-md-6 mb-4">
+
+                                <label for="clientName"
+                                       class="form-label text-secondary small mb-1"
+                                       style="font-size: 0.85rem;">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                       id="clientName"
+                                       name="clientName"
+                                       class="form-control custom-minimal-input py-2"
+                                       autocomplete="name"
+                                       maxlength="100"
+                                       required
+                                       style="font-size: 1rem;" />
+
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="col-md-6 mb-4">
+
+                                <label for="clientPhone"
+                                       class="form-label text-secondary small mb-1"
+                                       style="font-size: 0.85rem;">
+                                    Phone Number
+                                </label>
+
+                                <input type="tel"
+                                       id="clientPhone"
+                                       name="clientPhone"
+                                       class="form-control custom-minimal-input py-2"
+                                       placeholder="98XXXXXXXX"
+                                       inputmode="numeric"
+                                       autocomplete="tel-national"
+                                       maxlength="10"
+                                       minlength="10"
+                                       pattern="[6-9][0-9]{9}"
+                                       title="Enter a valid 10-digit mobile number"
+                                       required
+                                       style="font-size: 1rem;" />
+
+                            </div>
+
                         </div>
 
+                        <!-- Enquiry Type -->
                         <div class="mb-4">
-                            <label class="form-label text-secondary small mb-1" style="font-size: 0.85rem;">Your Phone Number (required)</label>
-                            <input type="tel" name="clientPhone" class="form-control custom-minimal-input py-2" required style="font-size: 1rem;" />
-                        </div>
 
-                        <div class="mb-4">
-                            <label class="form-label text-secondary small mb-1" style="font-size: 0.85rem;">Select Service</label>
-                            <select name="clientService" class="form-select custom-minimal-input py-2" required style="font-size: 1rem;">
-                                <option value="" disabled selected hidden>Choose a service...</option>
-                                <option value="Cinematic Photography">Cinematic Photography</option>
-                                <option value="Studio Photography">Studio Photography</option>
-                                <option value="Model Shoots">Model Shoots</option>
-                                <option value="Wedding Photography">Wedding Photography</option>
-                                <option value="Pre-Wedding Shoots">Pre-Wedding Shoots</option>
-                                <option value="Event Photography">Event Photography</option>
+                            <label for="clientService"
+                                   class="form-label text-secondary small mb-1"
+                                   style="font-size: 0.85rem;">
+                                Enquiry Type
+                            </label>
+
+                            <select id="clientService"
+                                    name="clientService"
+                                    class="form-select custom-minimal-input py-2"
+                                    required
+                                    style="font-size: 1rem;">
+
+                                <option value="" disabled selected hidden>
+                                    Select an enquiry type
+                                </option>
+
+                                <option>Wedding Photography</option>
+                                <option>Pre-Wedding Photography</option>
+                                <option>Cinematic Photography</option>
+                                <option>Studio Photography</option>
+                                <option>Model Shoots</option>
+                                <option>Event Photography</option>
+                                <option>Birthday Photography</option>
+                                <option>Baby Photography</option>
+                                <option>Photography Course</option>
+                                <option>Videography Course</option>
+                                <option>Photo Editing Course</option>
+                                <option>General Enquiry</option>
+                                <option>Other</option>
+
                             </select>
+
                         </div>
 
-                        <div class="text-end pt-2">
-                            <button type="submit" class="btn btn-dark rounded-pill px-5 py-2.5 text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.8rem;">Send Message</button>
+                        <!-- Event or Course Details -->
+                        <div class="mb-4">
+
+                            <label for="eventDetails"
+                                   class="form-label text-secondary small mb-1"
+                                   style="font-size: 0.85rem;">
+
+                                Event or Course Details (Optional)
+
+                            </label>
+
+                            <textarea id="eventDetails"
+                                      name="eventDetails"
+                                      class="form-control custom-minimal-input py-2"
+                                      rows="4"
+                                      maxlength="500"
+                                      placeholder="Wedding date, venue, city, course interest..."
+                                      style="font-size: 1rem;"></textarea>
+
                         </div>
+
+                        <!-- Message -->
+                        <div class="mb-4">
+
+                            <label for="clientMessage"
+                                   class="form-label text-secondary small mb-1"
+                                   style="font-size: 0.85rem;">
+                                Message
+                            </label>
+
+                            <textarea id="clientMessage"
+                                      name="clientMessage"
+                                      class="form-control custom-minimal-input py-2"
+                                      rows="5"
+                                      maxlength="1000"
+                                      placeholder="Tell us about your photography or academy needs..."
+                                      required
+                                      style="font-size: 1rem;"></textarea>
+
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex flex-wrap gap-3 pt-2">
+
+                            <!-- Review Enquiry -->
+                            <button type="submit"
+                                    class="btn btn-dark rounded-pill px-4 py-3 text-uppercase fw-bold"
+                                    style="letter-spacing: 1px; font-size: 0.8rem;">
+
+                                Review Enquiry
+
+                            </button>
+
+                            <!-- Direct WhatsApp -->
+                            <button type="button"
+                                    id="directWhatsAppBtn"
+                                    class="btn btn-outline-dark rounded-pill px-4 py-3 text-uppercase fw-bold"
+                                    style="letter-spacing: 1px; font-size: 0.8rem;">
+
+                                Chat on WhatsApp Directly
+
+                            </button>
+
+                        </div>
+
                     </form>
+
+
+                    <!--REVIEW ENQUIRY PAGE-->
+
+                    <section id="enquiryReview"
+                             aria-labelledby="reviewHeading"
+                             hidden>
+
+                        <!-- Review Heading -->
+                        <div class="mb-4">
+
+                            <p class="text-uppercase text-secondary fw-bold mb-2"
+                               style="letter-spacing: 2px; font-size: 0.75rem;">
+
+                                Review Enquiry
+
+                            </p>
+
+                            <h3 id="reviewHeading"
+                                tabindex="-1"
+                                class="fw-bold text-dark mb-0"
+                                style="font-size: 1.65rem; letter-spacing: -0.5px;">
+
+                                Review your message
+
+                            </h3>
+
+                        </div>
+
+                        <!-- Client Information -->
+                        <div class="row g-4 mb-4">
+
+                            <!-- Enquiry Type -->
+                            <div class="col-12 col-sm-6">
+
+                                <div class="text-uppercase text-secondary fw-bold mb-2"
+                                     style="letter-spacing: 1.2px; font-size: 0.75rem;">
+
+                                    Enquiry Type
+
+                                </div>
+
+                                <div id="reviewType"
+                                     class="text-dark fs-6 text-break">
+                                </div>
+
+                            </div>
+
+                            <!-- Full Name -->
+                            <div class="col-12 col-sm-6">
+
+                                <div class="text-uppercase text-secondary fw-bold mb-2"
+                                     style="letter-spacing: 1.2px; font-size: 0.75rem;">
+
+                                    Name
+
+                                </div>
+
+                                <div id="reviewName"
+                                     class="text-dark fs-6 text-break">
+                                </div>
+
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="col-12 col-sm-6">
+
+                                <div class="text-uppercase text-secondary fw-bold mb-2"
+                                     style="letter-spacing: 1.2px; font-size: 0.75rem;">
+
+                                    Phone
+
+                                </div>
+
+                                <div id="reviewPhone"
+                                     class="text-dark fs-6">
+                                </div>
+
+                            </div>
+
+                            <!-- Event or Course Details -->
+                            <div class="col-12 col-sm-6">
+
+                                <div class="text-uppercase text-secondary fw-bold mb-2"
+                                     style="letter-spacing: 1.2px; font-size: 0.75rem;">
+
+                                    Details
+
+                                </div>
+
+                                <div id="reviewDetails"
+                                     class="text-dark fs-6 text-break"
+                                     style="white-space: pre-wrap;"></div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- WhatsApp Message Preview -->
+                        <div class="border rounded-3 p-4 mb-4">
+
+                            <div class="text-uppercase text-secondary fw-bold mb-3"
+                                 style="letter-spacing: 1.5px; font-size: 0.75rem;">
+
+                                WhatsApp Message
+
+                            </div>
+
+                            <div id="reviewMessage"
+                                 class="text-dark text-start text-break"
+                                 style="white-space: pre-wrap; line-height: 1.8; font-size: 1rem;"></div>
+
+                        </div>
+
+                        <!-- Review Action Buttons -->
+                        <div class="d-flex flex-wrap gap-3 pt-2">
+
+                            <!-- Send via WhatsApp -->
+                            <button type="button"
+                                    id="sendEnquiry"
+                                    class="btn btn-dark rounded-pill px-4 py-3 text-uppercase fw-bold"
+                                    style="letter-spacing: 1px; font-size: 0.8rem;">
+
+                                Send via WhatsApp
+
+                            </button>
+
+                            <!-- Back to Enquiry -->
+                            <button type="button"
+                                    id="editEnquiry"
+                                    class="btn btn-outline-dark rounded-pill px-4 py-3 text-uppercase fw-bold"
+                                    style="letter-spacing: 1px; font-size: 0.8rem;">
+
+                                Back to Enquiry
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Floating Scroll to Top Button -->
-<button id="scrollToTopBtn" class="btn btn-dark shadow-lg rounded-circle position-fixed d-none"
+
+<button id="scrollToTopBtn"
+        type="button"
+        aria-label="Scroll to top"
+        class="btn btn-dark shadow-lg rounded-circle position-fixed d-none"
         style="bottom: 80px; right: 20px; width: 50px; height: 50px; z-index: 1050; transition: all 0.3s ease;">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16">
-        <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5z" />
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="24"
+         height="24"
+         fill="currentColor"
+         class="bi bi-arrow-up"
+         viewBox="0 0 16 16">
+
+        <path fill-rule="evenodd"
+              d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5z" />
+
     </svg>
+
 </button>
 
+
 @section Scripts {
-    <!-- SweetAlert2 Modal Popup Script Engine -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
+
         document.addEventListener("DOMContentLoaded", function () {
 
-        // 1. Process and trigger SweetAlert2 Popup Notice if backend message status matches
-        var alertMessage = '@Html.Raw(TempData["StatusMessage"])';
+            // WhatsApp Configuration
 
-        if (alertMessage && alertMessage.trim() !== "") {
-                Swal.fire({
-                title: 'Message Sent!',
-                text: alertMessage,
-                icon: 'success',
-                confirmButtonColor: '#1a1a1a',
-                background: '#ffffff',
-                customClass: {
-                popup: 'rounded-4'
+            const ownerNumber = "91988888888";
+
+            const businessName = "SVM PHOTOGRAPHY";
+
+
+            // Get Form Elements
+
+            const bookingForm =
+                document.getElementById("portfolioContactForm");
+
+            const phoneInput =
+                document.getElementById("clientPhone");
+
+            const enquiryReview =
+                document.getElementById("enquiryReview");
+
+            const reviewMessage =
+                document.getElementById("reviewMessage");
+
+            const sendEnquiry =
+                document.getElementById("sendEnquiry");
+
+            const editEnquiry =
+                document.getElementById("editEnquiry");
+
+            const directWhatsAppBtn =
+                document.getElementById("directWhatsAppBtn");
+
+            const topBtn =
+                document.getElementById("scrollToTopBtn");
+
+
+            // Safely Read Form Values
+
+            function getFieldValue(id = "") {
+
+                const element = document.getElementById(id);
+
+                if (element instanceof HTMLInputElement ||
+                    element instanceof HTMLSelectElement ||
+                    element instanceof HTMLTextAreaElement) {
+
+                    return element.value.trim();
+
                 }
-            });
-        }
 
-        // 2. Scroll to Top Floating Button Engine
-        const topBtn = document.getElementById("scrollToTopBtn");
+                return "";
+            }
 
-        window.addEventListener("scroll", function () {
-        if (window.scrollY > 400) {
-            topBtn.classList.remove("d-none");
-            } else {
-                    topBtn.classList.add("d-none");
-                   }
-        });
 
-        topBtn.addEventListener("click", function () {
-            window.scrollTo({
+            // Set Review Field Values
+
+            function setReviewValue(id = "", value = "") {
+
+                const element = document.getElementById(id);
+
+                if (element instanceof HTMLElement) {
+
+                    element.textContent = value;
+
+                }
+            }
+
+
+            // Phone Number Validation
+
+            if (phoneInput instanceof HTMLInputElement) {
+
+                phoneInput.addEventListener("input", function () {
+
+                    phoneInput.value = phoneInput.value
+                        .replace(/[^0-9]/g, "")
+                        .slice(0, 10);
+
+                });
+
+            }
+
+
+            // Open WhatsApp
+
+            function openWhatsApp(message = "") {
+
+                const whatsappUrl =
+                    "https://wa.me/" +
+                    ownerNumber +
+                    "?text=" +
+                    encodeURIComponent(message);
+
+                window.location.href = whatsappUrl;
+
+            }
+
+
+            // Review Enquiry Form
+
+            if (bookingForm instanceof HTMLFormElement &&
+                enquiryReview instanceof HTMLElement &&
+                reviewMessage instanceof HTMLElement) {
+
+                bookingForm.addEventListener("submit", function (event) {
+
+                    event.preventDefault();
+
+
+                    // Collect Form Values
+
+                    const clientName =
+                        getFieldValue("clientName");
+
+                    const clientPhone =
+                        getFieldValue("clientPhone");
+
+                    const clientService =
+                        getFieldValue("clientService");
+
+                    const eventDetails =
+                        getFieldValue("eventDetails");
+
+                    const clientMessage =
+                        getFieldValue("clientMessage");
+
+
+                    // Required Field Validation
+
+                    const formError =
+                        document.getElementById("formError");
+
+                    if (formError) {
+                        formError.hidden = true;
+                        formError.textContent = "";
+                    }
+
+                    if (!clientName ||
+                        !clientPhone ||
+                        !clientService ||
+                        !clientMessage) {
+
+                        if (formError) {
+
+                            formError.textContent =
+                                "Please fill in all required fields.";
+
+                            formError.hidden = false;
+
+                        }
+
+                        return;
+                    }
+
+
+                    // Indian Mobile Number Validation
+
+                    const mobilePattern = /^[6-9][0-9]{9}$/;
+
+                    if (!mobilePattern.test(clientPhone)) {
+
+                        if (formError) {
+
+                            formError.textContent =
+                                "Please enter a valid 10-digit mobile number.";
+
+                            formError.hidden = false;
+
+                        }
+
+                        phoneInput?.focus();
+
+                        return;
+                    }
+
+
+                    // Create WhatsApp Message
+
+                    const message = [
+
+                        `Hi! I'm reaching out to ${businessName}.`,
+
+                        "",
+
+                        "I am interested in your services.",
+
+                        "",
+
+                        `Enquiry Type: ${clientService}`,
+
+                        `Name: ${clientName}`,
+
+                        `Phone: +91 ${clientPhone}`,
+
+                        ...(eventDetails
+                            ? [`Details: ${eventDetails}`]
+                            : []),
+
+                        "",
+
+                        "Message:",
+
+                        clientMessage,
+
+                        "",
+
+                        "Thank you."
+
+                    ].join("\n");
+
+
+                    // Populate Review Page
+
+                    setReviewValue(
+                        "reviewType",
+                        clientService
+                    );
+
+                    setReviewValue(
+                        "reviewName",
+                        clientName
+                    );
+
+                    setReviewValue(
+                        "reviewPhone",
+                        "+91 " + clientPhone
+                    );
+
+                    setReviewValue(
+                        "reviewDetails",
+                        eventDetails || "—"
+                    );
+
+                    reviewMessage.textContent = message;
+
+
+                    // Display Review Page
+
+                    bookingForm.hidden = true;
+
+                    enquiryReview.hidden = false;
+
+                    const reviewHeading =
+                        document.getElementById("reviewHeading");
+
+                    if (reviewHeading instanceof HTMLElement) {
+
+                        reviewHeading.focus({
+                            preventScroll: true
+                        });
+
+                    }
+
+                    enquiryReview.scrollIntoView({
+
+                        behavior: "smooth",
+
+                        block: "start"
+
+                    });
+
+                });
+
+
+                if (editEnquiry instanceof HTMLButtonElement) {
+
+                    editEnquiry.addEventListener("click", function () {
+
+                        enquiryReview.hidden = true;
+
+                        bookingForm.hidden = false;
+
+                        const nameInput =
+                            document.getElementById("clientName");
+
+                        if (nameInput instanceof HTMLInputElement) {
+
+                            nameInput.focus({
+                                preventScroll: true
+                            });
+
+                        }
+
+                        bookingForm.scrollIntoView({
+
+                            behavior: "smooth",
+
+                            block: "start"
+
+                        });
+
+                    });
+
+                }
+
+                // Send via WhatsApp
+
+                if (sendEnquiry instanceof HTMLButtonElement) {
+
+                    sendEnquiry.addEventListener("click", function () {
+
+                        const message =
+                            reviewMessage.textContent?.trim() || "";
+
+                        if (!message) {
+
+                            editEnquiry?.click();
+
+                            return;
+                        }
+
+                        openWhatsApp(message);
+
+                    });
+
+                }
+            }
+
+
+            if (directWhatsAppBtn instanceof HTMLButtonElement) {
+
+                directWhatsAppBtn.addEventListener("click", function () {
+
+                    const directMessage = [
+
+                        `Hello ${businessName},`,
+
+                        "",
+
+                        "I would like to know more about your photography services and courses.",
+
+                        "",
+
+                        "Please share the details.",
+
+                        "",
+
+                        "Thank you."
+
+                    ].join("\n");
+
+                    openWhatsApp(directMessage);
+
+                });
+
+            }
+
+
+            // Scroll to Top Button
+
+            if (topBtn instanceof HTMLElement) {
+
+                const updateScrollButton = () => {
+
+                    if (window.scrollY > 400) {
+
+                        topBtn.classList.remove("d-none");
+
+                    } else {
+
+                        topBtn.classList.add("d-none");
+
+                    }
+
+                };
+
+                window.addEventListener(
+                    "scroll",
+                    updateScrollButton,
+                    { passive: true }
+                );
+
+                updateScrollButton();
+
+                topBtn.addEventListener("click", function () {
+
+                    window.scrollTo({
                         top: 0,
                         behavior: "smooth"
                     });
+
                 });
-            });
+
+            }
+        });
+
     </script>
 }

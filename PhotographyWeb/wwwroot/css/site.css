@@ -386,3 +386,73 @@ body {
         height: 180px; /* Fits mobile phone viewports optimally */
     }
 }
+
+/* ==========================================
+   CONTACT US - CHAMPAGNE GOLD
+========================================== */
+
+/* Contact Heading */
+#contact h2,
+#contact h3 {
+    color: #BC985D !important;
+}
+
+/* WhatsApp, Instagram and Studio Labels */
+#contact .text-muted {
+    color: #82632F !important;
+}
+
+/* Form Field Labels */
+#contact .form-label {
+    color: #82632F !important;
+}
+
+/* Input Underlines */
+#contact .custom-minimal-input {
+    border-bottom-color: #BC985D !important;
+}
+
+    /* Input Focus */
+    #contact .custom-minimal-input:focus {
+        border-bottom-color: #98763F !important;
+    }
+
+/* Review Enquiry and Send via WhatsApp */
+#contact .btn-dark {
+    background-color: #BC985D !important;
+    border-color: #BC985D !important;
+    color: #17120F !important;
+}
+
+    /* Primary Button Hover */
+    #contact .btn-dark:hover {
+        background-color: #D1AF75 !important;
+        border-color: #D1AF75 !important;
+        color: #17120F !important;
+    }
+
+/* Direct WhatsApp and Back to Enquiry */
+#contact .btn-outline-dark {
+    background-color: transparent !important;
+    border-color: #BC985D !important;
+    color: #82632F !important;
+}
+
+    /* Secondary Button Hover */
+    #contact .btn-outline-dark:hover {
+        background-color: #BC985D !important;
+        border-color: #BC985D !important;
+        color: #17120F !important;
+    }
+
+/* Review Enquiry Labels */
+#enquiryReview .text-secondary {
+    color: #82632F !important;
+}
+
+/* WhatsApp Preview Border */
+#enquiryReview .border {
+    border-color: #BC985D !important;
+}
+
+
