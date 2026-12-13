@@ -1,0 +1,388 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "SK Photography";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<!-- HERO SECTION (Full Page Size Banner) -->
+<div id="Home" class="bg-dark text-white text-center min-vh-100 d-flex flex-column justify-content-center align-items-center"
+     style="background: url('/images/banner4.jpg') center/cover no-repeat; background-attachment: fixed;">
+    <h1 class="display-4 fw-bold">Capturing Moments That Last Forever</h1>
+    <p class="lead">Cinematic | Studio | Weddings | Pre-Weddings | Model Shoots</p>
+</div>
+
+<div class="w-100 py-5 m-0" style="background: url('/images/banner11.jpg') center/cover no-repeat; background-attachment: fixed;">
+    <!-- container-fluid + horizontal padding & margin makes cards large with clean side cushions -->
+    <div class="container-fluid px-4 px-md-5 mx-auto" style="max-width: 96%;">
+        <div class="text-center mb-5">
+            <h2 class="services-title text-white">Our Photography Services</h2>
+        </div>
+
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <div class="card modern-card shadow-sm">
+                    <div class="card-img-container">
+                        <img src="/images/cinematic.jpeg" class="card-img-top" alt="Cinematic Photography" />
+                    </div>
+                    <div class="card-body">
+                        <h5>Cinematic Photography</h5>
+                        <p>Movie-style storytelling visuals with dramatic effects.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card modern-card shadow-sm">
+                    <div class="card-img-container">
+                        <img src="/images/studio.jpg" class="card-img-top" alt="Studio Photography" />
+                    </div>
+                    <div class="card-body">
+                        <h5>Studio Photography</h5>
+                        <p>Professional indoor shoots with perfect lighting.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card modern-card shadow-sm">
+                    <div class="card-img-container">
+                        <img src="/images/model.jpeg" class="card-img-top" alt="Model Shoots" />
+                    </div>
+                    <div class="card-body">
+                        <h5>Model Shoots</h5>
+                        <p>Build your portfolio with creative concepts.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card modern-card shadow-sm">
+                    <div class="card-img-container">
+                        <img src="/images/wedding.jpeg" class="card-img-top" alt="Wedding Photography" />
+                    </div>
+                    <div class="card-body">
+                        <h5>Wedding Photography</h5>
+                        <p>Capture every special moment of your big day.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card modern-card shadow-sm">
+                    <div class="card-img-container">
+                        <img src="/images/prewedding.jpeg" class="card-img-top" alt="Pre-Wedding Shoots" />
+                    </div>
+                    <div class="card-body">
+                        <h5>Pre-Wedding Shoots</h5>
+                        <p>Romantic and cinematic couple shoots.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card modern-card shadow-sm">
+                    <div class="card-img-container">
+                        <img src="/images/event.jpeg" class="card-img-top" alt="Event Photography" />
+                    </div>
+                    <div class="card-body">
+                        <h5>Event Photography</h5>
+                        <p>Perfect coverage for all kinds of events.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- YOUTUBE VIDEOS -->
+<div class="w-100 py-5 m-0" style="background: url('/images/banner11.jpg') center/cover no-repeat; background-attachment: fixed; border-top: 1px solid rgba(255,255,255,0.05);">
+    <div class="container-fluid px-4 px-md-5 mx-auto" style="max-width: 96%;">
+        <div class="text-center mb-5">
+            <h2 class="video-title text-white">Video References</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card modern-video-card shadow-sm">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" title="Cinematic Shoot" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5>Cinematic Shoot</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card modern-video-card shadow-sm">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" title="Wedding Shoot" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5>Wedding Shoot</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PRICING SECTION -->
+<div class="w-100 py-5 m-0" style="background: url('/images/banner11.jpg') center/cover no-repeat; background-attachment: fixed; border-top: 1px solid rgba(255,255,255,0.05);">
+    <div class="container-fluid px-5 mx-auto">
+        <div class="text-center mb-5">
+            <h2 class="services-title text-white">Service Pricing</h2>
+        </div>
+
+        <div class="row g-5 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="card modern-pricing-card shadow text-center h-100">
+                    <div class="card-body py-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="package-badge mb-3">🎬 Cinematic Photography</div>
+                            <h3 class="display-6 fw-bold text-white mb-3">₹14,999</h3>
+                            <hr class="border-light opacity-25 mb-4">
+                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
+                                <li class="mb-2">⏱️ 2-3 Hour Shoot</li>
+                                <li class="mb-2">🖼️ 30 Edited Cinematic Photos</li>
+                                <li class="mb-2">🎨 Creative Direction & Styling</li>
+                                <li class="mb-2">✨ Premium Color Grading</li>
+                                <li class="mb-2">🌐 Private Online Gallery Access</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card modern-pricing-card shadow text-center h-100">
+                    <div class="card-body py-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="package-badge mb-3">📸 Studio Photography</div>
+                            <h3 class="display-6 fw-bold text-white mb-3">₹4,999</h3>
+                            <hr class="border-light opacity-25 mb-4">
+                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
+                                <li class="mb-2">⏱️ 1 Hour Studio Session</li>
+                                <li class="mb-2">💡 Professional Studio Lighting</li>
+                                <li class="mb-2">🖼️ 15 Premium Edited Photos</li>
+                                <li class="mb-2">🎭 Multiple Backdrop Choices</li>
+                                <li class="mb-2">💾 High-Resolution Digital Prints</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card modern-pricing-card shadow text-center h-100">
+                    <div class="card-body py-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="package-badge mb-3">👤 Model Shoots</div>
+                            <h3 class="display-6 fw-bold text-white mb-3">₹7,999</h3>
+                            <hr class="border-light opacity-25 mb-4">
+                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
+                                <li class="mb-2">⏱️ 2 Hour Shoot</li>
+                                <li class="mb-2">🖼️ 25 Premium Edited Photos</li>
+                                <li class="mb-2">👗 Multiple Outfit Changes Allowed</li>
+                                <li class="mb-2">💼 Portfolio-Ready Comp-Card Images</li>
+                                <li class="mb-2">📱 Social Media Optimization Crop</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card modern-pricing-card shadow text-center h-100">
+                    <div class="card-body py-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="package-badge mb-3">💍 Wedding Photography</div>
+                            <h3 class="display-6 fw-bold text-white mb-3">₹49,999</h3>
+                            <hr class="border-light opacity-25 mb-4">
+                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
+                                <li class="mb-2">⏱️ Full-Day Coverage (8-10 Hours)</li>
+                                <li class="mb-2">🖼️ 300+ Custom Edited Photos</li>
+                                <li class="mb-2">👑 Exclusive Bride & Groom Portraits</li>
+                                <li class="mb-2">👨‍👩‍👧 Comprehensive Family Photography</li>
+                                <li class="mb-2">🌐 Secure Online Presentation Gallery</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card modern-pricing-card shadow text-center h-100">
+                    <div class="card-body py-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="package-badge mb-3">❤️ Pre-Wedding Shoots</div>
+                            <h3 class="display-6 fw-bold text-white mb-3">₹19,999</h3>
+                            <hr class="border-light opacity-25 mb-4">
+                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
+                                <li class="mb-2">⏱️ 4-5 Hour Outdoor Shoot Session</li>
+                                <li class="mb-2">🖼️ 50 Masterfully Edited Photos</li>
+                                <li class="mb-2">📍 Up to 2 Scenic Locations</li>
+                                <li class="mb-2">👗 Up to 3 Outfit Dynamic Changes</li>
+                                <li class="mb-2">🛸 Cinematic Drone Shots (Optional)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card modern-pricing-card shadow text-center h-100">
+                    <div class="card-body py-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="package-badge mb-3">🎉 Event Photography</div>
+                            <h3 class="display-6 fw-bold text-white mb-3">₹9,999</h3>
+                            <hr class="border-light opacity-25 mb-4">
+                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
+                                <li class="mb-2">⏱️ Up to 4 Hours Coverage</li>
+                                <li class="mb-2">🖼️ 100+ Pro Edited High-Res Photos</li>
+                                <li class="mb-2">📸 Spontaneous Candid Photography</li>
+                                <li class="mb-2">👥 Formatted Group & Stage Photos</li>
+                                <li class="mb-2">⚡ Quick Turnaround Post Delivery</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-4 my-4" id="contact">
+    <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-11">
+            <div class="row g-5 align-items-start">
+                <div class="col-md-5">
+                    <h3 class="fw-bold mb-4 text-dark" style="letter-spacing: -0.5px; font-size: 1.65rem;">Contact Us</h3>
+
+                    <div class="mb-4">
+                        <label class="text-uppercase text-muted fw-bold d-block mb-1" style="letter-spacing: 1.2px; font-size: 0.75rem;">Address</label>
+                        <p class="text-secondary fs-5 d-flex align-items-center gap-2">
+                            <i class="bi bi-geo-alt text-dark fs-6"></i> Bangalore, Karnataka, India
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="text-uppercase text-muted fw-bold d-block mb-1" style="letter-spacing: 1.2px; font-size: 0.75rem;">Phone</label>
+                        <p class="text-secondary fs-5 d-flex align-items-center gap-2">
+                            <i class="bi bi-telephone text-dark fs-6"></i> +91 9876543210
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="text-uppercase text-muted fw-bold d-block mb-1" style="letter-spacing: 1.2px; font-size: 0.75rem;">Email</label>
+                        <p class="text-secondary fs-5 d-flex align-items-center gap-2">
+                            <i class="bi bi-envelope text-dark fs-6"></i> photography@example.com
+                        </p>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="text-uppercase text-muted fw-bold d-block mb-2" style="letter-spacing: 1.2px; font-size: 0.75rem;">Connect with me on Social</label>
+                        <div class="d-flex gap-3">
+                            <a href="https://instagram.com/yourprofile" target="_blank" class="text-dark opacity-75 text-decoration-none fs-4 transition-all-hover" title="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a href="https://facebook.com/yourprofile" target="_blank" class="text-dark opacity-75 text-decoration-none fs-4 transition-all-hover" title="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-7 border-start-md ps-md-5" style="border-color: rgba(0,0,0,0.08) !important;">
+                    <form method="post" id="portfolioContactForm">
+                        <div class="mb-4">
+                            <label class="form-label text-secondary small mb-1" style="font-size: 0.85rem;">Your Name (required)</label>
+                            <input type="text" name="clientName" class="form-control custom-minimal-input py-2" required style="font-size: 1rem;" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-secondary small mb-1" style="font-size: 0.85rem;">Your Email (required)</label>
+                            <input type="email" name="clientEmail" class="form-control custom-minimal-input py-2" required style="font-size: 1rem;" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-secondary small mb-1" style="font-size: 0.85rem;">Your Phone Number (required)</label>
+                            <input type="tel" name="clientPhone" class="form-control custom-minimal-input py-2" required style="font-size: 1rem;" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-secondary small mb-1" style="font-size: 0.85rem;">Select Service</label>
+                            <select name="clientService" class="form-select custom-minimal-input py-2" required style="font-size: 1rem;">
+                                <option value="" disabled selected hidden>Choose a service...</option>
+                                <option value="Cinematic Photography">Cinematic Photography</option>
+                                <option value="Studio Photography">Studio Photography</option>
+                                <option value="Model Shoots">Model Shoots</option>
+                                <option value="Wedding Photography">Wedding Photography</option>
+                                <option value="Pre-Wedding Shoots">Pre-Wedding Shoots</option>
+                                <option value="Event Photography">Event Photography</option>
+                            </select>
+                        </div>
+
+                        <div class="text-end pt-2">
+                            <button type="submit" class="btn btn-dark rounded-pill px-5 py-2.5 text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.8rem;">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Scroll to Top Button -->
+<button id="scrollToTopBtn" class="btn btn-dark shadow-lg rounded-circle position-fixed d-none"
+        style="bottom: 80px; right: 20px; width: 50px; height: 50px; z-index: 1050; transition: all 0.3s ease;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5z" />
+    </svg>
+</button>
+
+@section Scripts {
+    <!-- SweetAlert2 Modal Popup Script Engine -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+        // 1. Process and trigger SweetAlert2 Popup Notice if backend message status matches
+        var alertMessage = '@Html.Raw(TempData["StatusMessage"])';
+
+        if (alertMessage && alertMessage.trim() !== "") {
+                Swal.fire({
+                title: 'Message Sent!',
+                text: alertMessage,
+                icon: 'success',
+                confirmButtonColor: '#1a1a1a',
+                background: '#ffffff',
+                customClass: {
+                popup: 'rounded-4'
+                }
+            });
+        }
+
+        // 2. Scroll to Top Floating Button Engine
+        const topBtn = document.getElementById("scrollToTopBtn");
+
+        window.addEventListener("scroll", function () {
+        if (window.scrollY > 400) {
+            topBtn.classList.remove("d-none");
+            } else {
+                    topBtn.classList.add("d-none");
+                   }
+        });
+
+        topBtn.addEventListener("click", function () {
+            window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+                });
+            });
+    </script>
+}

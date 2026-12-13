@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PhotographyWeb.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <header class="fixed-top">
+        <!-- premium-navbar introduces a high-end responsive glass overlay effect -->
+        <nav class="navbar navbar-expand-md navbar-light premium-navbar box-shadow">
+            <div class="container-fluid p-0">
+
+                <!-- Extreme Left Brand Placement -->
+                <a class="navbar-brand premium-brand ms-4 ms-md-5 d-flex flex-column flex-lg-row align-items-start align-items-lg-center" asp-area="" asp-page="/Index">
+                    <span>SK Photography</span>
+                </a>
+
+                <button class="navbar-toggler me-4" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Extreme Right Controls Layer -->
+                <div class="navbar-collapse collapse d-md-inline-flex justify-content-end me-4 me-md-5">
+                    <ul class="navbar-nav ms-auto align-items-center gap-2">
+                        <li class="nav-item">
+                            @if (ViewContext.RouteData.Values["page"]?.ToString() == "/ViewPortfolio")
+                            {
+                                <a asp-page="/Index" class="nav-link btn-nav-minimal px-3 py-2">Return to Home</a>
+                            }
+                            else
+                            {
+                                <a asp-page="/ViewPortfolio" class="nav-link btn-nav-minimal px-3 py-2">View Portfolio</a>
+                            }
+                        </li>
+                        <li class="nav-item">
+                            @if (ViewContext.RouteData.Values["page"]?.ToString() != "/ViewPortfolio")
+                            {
+                                <a asp-page="/Index" asp-fragment="contact" class="nav-link btn-nav-minimal px-4 py-2">Book a Shoot</a>
+                            }
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container expands dynamically to fill remaining height -->
+    <div class="container-fluid p-0 flex-grow-1">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER: Locked to bottom via mt-auto -->
+    <footer class="w-100 m-0 py-3 mt-auto" style="background: #222222; font-size: 1rem;">
+        <div class="container-fluid px-4 px-md-5">
+            <div class="row align-items-center">
+
+                <!-- Left Side: Copyright Text -->
+                <div class="col-sm-6 text-center text-sm-start mb-2 mb-sm-0 text-white opacity-90">
+                    <span>&copy; 2026 SVM Photography | All Rights Reserved</span>
+                </div>
+
+                <!-- Right Side: LinkedIn Social Icon -->
+                <div class="col-sm-6 text-center text-sm-end">
+                    <a href="https://linkedin.com/in/your-profile-url" target="_blank" class="text-white text-decoration-none fs-6 opacity-90 transition-all-hover" title="LinkedIn Profile">
+                        <span>Kris$ </span><i class="bi bi-linkedin"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core JavaScript Libraries -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

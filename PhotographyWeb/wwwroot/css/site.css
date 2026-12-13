@@ -1,0 +1,388 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+/* Fixes the stranded footer behavior completely */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Pushes your content down exactly enough so the fixed header doesn't block it */
+    padding-top: 75px;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+.navbar-brand .fs-7 {
+    font-size: 0.75rem;
+}
+
+.navbar-brand:hover span.text-dark {
+    color: #6c757d !important;
+    transition: color 0.2s ease-in-out;
+}
+
+.services-title {
+    font-weight: 800;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+}
+
+    .services-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, #212529, #6c757d);
+        border-radius: 2px;
+    }
+
+/* Modern Card Effects (Premium Dark Theme) */
+.modern-card {
+    border: none !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+    background: #1a1e21 !important; /* Premium dark charcoal background */
+}
+
+    /* Optimized container for portrait/vertical photographs */
+    .modern-card .card-img-container {
+        overflow: hidden;
+        aspect-ratio: 3 / 4; /* Perfect tall ratio for vertical images */
+    }
+
+    .modern-card .card-img-top {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Spans across the full width and height */
+        transition: transform 0.6s ease;
+    }
+
+    /* Hover States */
+    .modern-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important; /* Slightly deeper shadow for dark theme */
+    }
+
+        .modern-card:hover .card-img-top {
+            transform: scale(1.08);
+        }
+
+    /* Text Adjustments */
+    .modern-card .card-body {
+        padding: 1.75rem;
+    }
+
+    .modern-card h5 {
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: #ffffff !important; /* Crisp white for headers */
+    }
+
+    .modern-card p {
+        font-size: 0.95rem;
+        color: #b2bec3 !important; /* Soft light gray for clean readability */
+        margin-bottom: 0;
+    }
+
+.video-title {
+    font-weight: 800;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+}
+
+    .video-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, #212529, #6c757d);
+        border-radius: 2px;
+    }
+
+/* Modern Video Card Wrapper */
+.modern-video-card {
+    border: none !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    background: #1a1e21 !important; /* Premium dark charcoal background */
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+}
+
+/* Video aspect ratio container to prevent cutoffs */
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Standard widescreen video format */
+    overflow: hidden;
+}
+
+    .video-container iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+/* Consistent Hover State */
+.modern-video-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Consistent Card Body Text Adjustments */
+.modern-video-card .card-body {
+    padding: 1.5rem;
+}
+
+.modern-video-card h5 {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0;
+    color: #ffffff !important; /* Crisp white for video card titles */
+}
+
+/* Modern Pricing Cards (Premium Dark Theme) */
+.modern-pricing-card {
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px !important;
+    overflow: visible;
+    background: #1a1e21 !important; /* Matches your other dark theme card blocks */
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+    position: relative;
+}
+
+    /* Give the featured middle card a unique glow structure */
+    .modern-pricing-card.featured-card {
+        background: linear-gradient(145deg, #1a1e21, #252a2e) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        transform: scale(1.03);
+    }
+
+    /* Consistent Lift Animation */
+    .modern-pricing-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    .modern-pricing-card.featured-card:hover {
+        transform: translateY(-10px) scale(1.03);
+    }
+
+/* Card typography properties */
+.package-badge {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #6c757d;
+}
+
+.modern-pricing-card.featured-card .package-badge {
+    color: #ffffff;
+}
+
+.text-light-gray {
+    color: #b2bec3;
+    font-size: 0.95rem;
+}
+
+/* Premium Glassmorphism Navbar Header */
+.premium-navbar {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(12px); /* Smooth blurry overlay over elements scrolling beneath */
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+    padding: 1.2rem 0 !important;
+    transition: all 0.3s ease;
+}
+
+/* Luxury Editorial Typography for Brand Name */
+.premium-brand {
+    font-size: 1.35rem !important;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 800 !important;
+    color: #111111 !important;
+}
+
+.premium-tagline {
+    font-size: 0.72rem !important;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: #888888;
+    display: inline-block;
+}
+
+/* Minimalist Underline Form Inputs */
+.custom-minimal-input {
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid #e0e0e0 !important;
+    border-radius: 0 !important;
+    padding: 0.6rem 0 !important;
+    font-size: 1rem;
+    color: #212529;
+    transition: border-color 0.3s ease;
+}
+
+    .custom-minimal-input:focus {
+        border-bottom-color: #111111 !important;
+        box-shadow: none !important;
+    }
+
+.fs-7 {
+    font-size: 0.8rem;
+}
+
+/* Vertical line responsive helper */
+@media (min-width: 768px) {
+    .border-start-md {
+        border-left: 1px solid rgba(0, 0, 0, 0.1) !important;
+    }
+}
+
+/* Professional Luxury Nav Links */
+.btn-nav-minimal {
+    color: #333333 !important; /* Soft premium black */
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: color 0.25s ease;
+    background: transparent;
+    border: none;
+}
+
+    .btn-nav-minimal:hover {
+        color: #000000 !important; /* Pure black on hover */
+    }
+
+/* Professional Matte Black Button */
+.btn-nav-dark {
+    background-color: #1a1a1a !important; /* Pure matte black */
+    color: #ffffff !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    border: 1px solid #1a1a1a;
+    border-radius: 4px; /* Subtle modern radius */
+    transition: all 0.25s ease;
+}
+
+    .btn-nav-dark:hover {
+        background-color: #000000 !important;
+        border-color: #000000;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+/* Smooth Hover for Content Social Icons */
+.transition-all-hover {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+    .transition-all-hover:hover {
+        opacity: 1 !important;
+        transform: translateY(-1px);
+    }
+
+/* Clean Editorial Image Layout */
+.portfolio-clean-img {
+    display: block;
+    filter: grayscale(10%);
+    transition: opacity 0.3s ease, filter 0.3s ease;
+    cursor: pointer;
+}
+
+    .portfolio-clean-img:hover {
+        filter: grayscale(0%);
+        opacity: 0.92;
+    }
+
+/* ==========================================================================
+   RESTORED: PREVIOUS UNIFORM HEIGHT, DYNAMIC WIDTH GALLERY
+   ========================================================================== */
+.portfolio-uniform-row-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px; /* Clean uniform spacing between items */
+    width: 100%;
+}
+
+.portfolio-uniform-item {
+    height: 340px; /* Change this single value to increase/decrease the uniform row height */
+    flex-grow: 1; /* Automatically stretches widths to fill all empty space in the row */
+    overflow: hidden;
+}
+
+    .portfolio-uniform-item img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover; /* Preserves image proportions flawlessly without distortion */
+        display: block;
+        transition: transform 0.4s ease;
+        cursor: pointer;
+    }
+
+    .portfolio-uniform-item:hover img {
+        transform: scale(1.03);
+    }
+
+/* Guard: Keeps the last row from stretching over-aggressively if it contains fewer images */
+.portfolio-uniform-row-grid::after {
+    content: '';
+    flex-grow: 99999;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+    .portfolio-uniform-item {
+        height: 240px; /* Sinks height smoothly on tablet screens */
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-uniform-item {
+        height: 180px; /* Fits mobile phone viewports optimally */
+    }
+}
