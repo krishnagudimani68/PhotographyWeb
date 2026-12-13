@@ -1,264 +1,351 @@
 ﻿@page
 @model IndexModel
+
 @{
-    ViewData["Title"] = "SK Photography";
+    ViewData["Title"] = "SK PHOTOGRAPHY";
+
+    // Photography Services and Pricing
+    var services = new[]
+    {
+        new
+        {
+            Image = "/images/cinematic.jpeg",
+            Title = "Cinematic Photography",
+            Description = "Movie-style storytelling visuals with dramatic effects.",
+            Icon = "🎬",
+            Price = "₹14,999",
+            Features = new[]
+            {
+                "⏱️ 2-3 Hour Shoot",
+                "🖼️ 30 Edited Cinematic Photos",
+                "🎨 Creative Direction & Styling",
+                "✨ Premium Color Grading",
+                "🌐 Private Online Gallery Access"
+            }
+        },
+        new
+        {
+            Image = "/images/studio.jpg",
+            Title = "Studio Photography",
+            Description = "Professional indoor shoots with perfect lighting.",
+            Icon = "📸",
+            Price = "₹4,999",
+            Features = new[]
+            {
+                "⏱️ 1 Hour Studio Session",
+                "💡 Professional Studio Lighting",
+                "🖼️ 15 Premium Edited Photos",
+                "🎭 Multiple Backdrop Choices",
+                "💾 High-Resolution Digital Prints"
+            }
+        },
+        new
+        {
+            Image = "/images/model.jpeg",
+            Title = "Model Shoots",
+            Description = "Build your portfolio with creative concepts.",
+            Icon = "👤",
+            Price = "₹7,999",
+            Features = new[]
+            {
+                "⏱️ 2 Hour Shoot",
+                "🖼️ 25 Premium Edited Photos",
+                "👗 Multiple Outfit Changes Allowed",
+                "💼 Portfolio-Ready Comp-Card Images",
+                "📱 Social Media Optimization Crop"
+            }
+        },
+        new
+        {
+            Image = "/images/wedding.jpeg",
+            Title = "Wedding Photography",
+            Description = "Capture every special moment of your big day.",
+            Icon = "💍",
+            Price = "₹49,999",
+            Features = new[]
+            {
+                "⏱️ Full-Day Coverage (8-10 Hours)",
+                "🖼️ 300+ Custom Edited Photos",
+                "👑 Exclusive Bride & Groom Portraits",
+                "👨‍👩‍👧 Comprehensive Family Photography",
+                "🌐 Secure Online Presentation Gallery"
+            }
+        },
+        new
+        {
+            Image = "/images/prewedding.jpeg",
+            Title = "Pre-Wedding Shoots",
+            Description = "Romantic and cinematic couple shoots.",
+            Icon = "❤️",
+            Price = "₹19,999",
+            Features = new[]
+            {
+                "⏱️ 4-5 Hour Outdoor Shoot Session",
+                "🖼️ 50 Masterfully Edited Photos",
+                "📍 Up to 2 Scenic Locations",
+                "👗 Up to 3 Outfit Dynamic Changes",
+                "🛸 Cinematic Drone Shots (Optional)"
+            }
+        },
+        new
+        {
+            Image = "/images/event.jpeg",
+            Title = "Event Photography",
+            Description = "Perfect coverage for all kinds of events.",
+            Icon = "🎉",
+            Price = "₹9,999",
+            Features = new[]
+            {
+                "⏱️ Up to 4 Hours Coverage",
+                "🖼️ 100+ Pro Edited High-Res Photos",
+                "📸 Spontaneous Candid Photography",
+                "👥 Formatted Group & Stage Photos",
+                "⚡ Quick Turnaround Post Delivery"
+            }
+        }
+    };
+
+    // YouTube Videos
+    var videos = new[]
+    {
+        new
+        {
+            Title = "Cinematic Shoot",
+            Url = "https://www.youtube.com/embed/ScMzIvxBSi4"
+        },
+        new
+        {
+            Title = "Wedding Shoot",
+            Url = "https://www.youtube.com/embed/tgbNymZ7vqY"
+        }
+    };
+
+    // Enquiry Types
+    var enquiryTypes = new[]
+    {
+        "Wedding Photography",
+        "Pre-Wedding Photography",
+        "Cinematic Photography",
+        "Studio Photography",
+        "Model Shoots",
+        "Event Photography",
+        "Birthday Photography",
+        "Baby Photography",
+        "Photography Course",
+        "Videography Course",
+        "Photo Editing Course",
+        "General Enquiry",
+        "Other"
+    };
 }
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
 
-<!-- HERO SECTION (Full Page Size Banner) -->
-<div id="Home" class="bg-dark text-white text-center min-vh-100 d-flex flex-column justify-content-center align-items-center"
-     style="background: url('/images/banner4.jpg') center/cover no-repeat; background-attachment: fixed;">
-    <h1 class="display-4 fw-bold">Capturing Moments That Last Forever</h1>
-    <p class="lead">Cinematic | Studio | Weddings | Pre-Weddings | Model Shoots</p>
+
+<!-- HERO SECTION -->
+
+<div id="Home"
+     class="bg-dark text-white text-center min-vh-100 d-flex flex-column justify-content-center align-items-center"
+     style="background: url('/images/banner4.jpg') center/cover no-repeat;
+    background-attachment: fixed;">
+
+    <h1 class="display-4 fw-bold">
+        Capturing Moments That Last Forever
+    </h1>
+
+    <p class="lead">
+        Cinematic | Studio | Weddings | Pre-Weddings | Model Shoots
+    </p>
+
 </div>
 
-<div class="w-100 py-5 m-0" style="background: url('/images/banner11.jpg') center/cover no-repeat; background-attachment: fixed;">
-    <!-- container-fluid + horizontal padding & margin makes cards large with clean side cushions -->
-    <div class="container-fluid px-4 px-md-5 mx-auto" style="max-width: 96%;">
+
+<!-- PHOTOGRAPHY SERVICES -->
+
+<div class="w-100 py-5 m-0"
+     style="background: url('/images/banner11.jpg') center/cover no-repeat;
+    background-attachment: fixed;">
+
+    <div class="container-fluid px-4 px-md-5 mx-auto"
+         style="max-width: 96%;">
+
         <div class="text-center mb-5">
-            <h2 class="services-title text-white">Our Photography Services</h2>
+
+            <h2 class="services-title text-white">
+                Our Photography Services
+            </h2>
+
         </div>
 
         <div class="row text-center g-4">
-            <div class="col-md-4">
-                <div class="card modern-card shadow-sm">
-                    <div class="card-img-container">
-                        <img src="/images/cinematic.jpeg" class="card-img-top" alt="Cinematic Photography" />
-                    </div>
-                    <div class="card-body">
-                        <h5>Cinematic Photography</h5>
-                        <p>Movie-style storytelling visuals with dramatic effects.</p>
-                    </div>
-                </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card modern-card shadow-sm">
-                    <div class="card-img-container">
-                        <img src="/images/studio.jpg" class="card-img-top" alt="Studio Photography" />
-                    </div>
-                    <div class="card-body">
-                        <h5>Studio Photography</h5>
-                        <p>Professional indoor shoots with perfect lighting.</p>
-                    </div>
-                </div>
-            </div>
+            @foreach (var service in services)
+            {
+                <div class="col-md-4">
 
-            <div class="col-md-4">
-                <div class="card modern-card shadow-sm">
-                    <div class="card-img-container">
-                        <img src="/images/model.jpeg" class="card-img-top" alt="Model Shoots" />
-                    </div>
-                    <div class="card-body">
-                        <h5>Model Shoots</h5>
-                        <p>Build your portfolio with creative concepts.</p>
-                    </div>
-                </div>
-            </div>
+                    <div class="card modern-card shadow-sm">
 
-            <div class="col-md-4">
-                <div class="card modern-card shadow-sm">
-                    <div class="card-img-container">
-                        <img src="/images/wedding.jpeg" class="card-img-top" alt="Wedding Photography" />
-                    </div>
-                    <div class="card-body">
-                        <h5>Wedding Photography</h5>
-                        <p>Capture every special moment of your big day.</p>
-                    </div>
-                </div>
-            </div>
+                        <div class="card-img-container">
 
-            <div class="col-md-4">
-                <div class="card modern-card shadow-sm">
-                    <div class="card-img-container">
-                        <img src="/images/prewedding.jpeg" class="card-img-top" alt="Pre-Wedding Shoots" />
-                    </div>
-                    <div class="card-body">
-                        <h5>Pre-Wedding Shoots</h5>
-                        <p>Romantic and cinematic couple shoots.</p>
-                    </div>
-                </div>
-            </div>
+                            <img src="@service.Image"
+                                 class="card-img-top"
+                                 alt="@service.Title" />
 
-            <div class="col-md-4">
-                <div class="card modern-card shadow-sm">
-                    <div class="card-img-container">
-                        <img src="/images/event.jpeg" class="card-img-top" alt="Event Photography" />
+                        </div>
+
+                        <div class="card-body">
+
+                            <h5>@service.Title</h5>
+
+                            <p>@service.Description</p>
+
+                        </div>
+
                     </div>
-                    <div class="card-body">
-                        <h5>Event Photography</h5>
-                        <p>Perfect coverage for all kinds of events.</p>
-                    </div>
+
                 </div>
-            </div>
+            }
+
         </div>
+
     </div>
+
 </div>
 
-<!-- YOUTUBE VIDEOS -->
-<div class="w-100 py-5 m-0" style="background: url('/images/banner11.jpg') center/cover no-repeat; background-attachment: fixed; border-top: 1px solid rgba(255,255,255,0.05);">
-    <div class="container-fluid px-4 px-md-5 mx-auto" style="max-width: 96%;">
+
+<!-- YOUTUBE VIDEO REFERENCES -->
+
+<div class="w-100 py-5 m-0"
+     style="background: url('/images/banner11.jpg') center/cover no-repeat;
+    background-attachment: fixed;
+    border-top: 1px solid rgba(255,255,255,0.05);">
+
+    <div class="container-fluid px-4 px-md-5 mx-auto"
+         style="max-width: 96%;">
+
         <div class="text-center mb-5">
-            <h2 class="video-title text-white">Video References</h2>
+
+            <h2 class="video-title text-white">
+                Video References
+            </h2>
+
         </div>
 
         <div class="row g-4">
-            <div class="col-md-6">
-                <div class="card modern-video-card shadow-sm">
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" title="Cinematic Shoot" allowfullscreen></iframe>
-                    </div>
-                    <div class="card-body text-center">
-                        <h5>Cinematic Shoot</h5>
-                    </div>
-                </div>
-            </div>
 
-            <div class="col-md-6">
-                <div class="card modern-video-card shadow-sm">
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" title="Wedding Shoot" allowfullscreen></iframe>
+            @foreach (var video in videos)
+            {
+                <div class="col-md-6">
+
+                    <div class="card modern-video-card shadow-sm">
+
+                        <div class="video-container">
+
+                            <iframe src="@video.Url"
+                                    title="@video.Title"
+                                    allowfullscreen>
+                            </iframe>
+
+                        </div>
+
+                        <div class="card-body text-center">
+
+                            <h5>@video.Title</h5>
+
+                        </div>
+
                     </div>
-                    <div class="card-body text-center">
-                        <h5>Wedding Shoot</h5>
-                    </div>
+
                 </div>
-            </div>
+            }
+
         </div>
+
     </div>
+
 </div>
 
-<!-- PRICING SECTION -->
-<div class="w-100 py-5 m-0" style="background: url('/images/banner11.jpg') center/cover no-repeat; background-attachment: fixed; border-top: 1px solid rgba(255,255,255,0.05);">
+
+<!-- SERVICE PRICING -->
+
+<div class="w-100 py-5 m-0"
+     style="background: url('/images/banner11.jpg') center/cover no-repeat;
+    background-attachment: fixed;
+    border-top: 1px solid rgba(255,255,255,0.05);">
+
     <div class="container-fluid px-5 mx-auto">
+
         <div class="text-center mb-5">
-            <h2 class="services-title text-white">Service Pricing</h2>
+
+            <h2 class="services-title text-white">
+                Service Pricing
+            </h2>
+
         </div>
 
         <div class="row g-5 justify-content-center">
-            <div class="col-lg-4 col-md-6">
-                <div class="card modern-pricing-card shadow text-center h-100">
-                    <div class="card-body py-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="package-badge mb-3">🎬 Cinematic Photography</div>
-                            <h3 class="display-6 fw-bold text-white mb-3">₹14,999</h3>
-                            <hr class="border-light opacity-25 mb-4">
-                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
-                                <li class="mb-2">⏱️ 2-3 Hour Shoot</li>
-                                <li class="mb-2">🖼️ 30 Edited Cinematic Photos</li>
-                                <li class="mb-2">🎨 Creative Direction & Styling</li>
-                                <li class="mb-2">✨ Premium Color Grading</li>
-                                <li class="mb-2">🌐 Private Online Gallery Access</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
-            <div class="col-lg-4 col-md-6">
-                <div class="card modern-pricing-card shadow text-center h-100">
-                    <div class="card-body py-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="package-badge mb-3">📸 Studio Photography</div>
-                            <h3 class="display-6 fw-bold text-white mb-3">₹4,999</h3>
-                            <hr class="border-light opacity-25 mb-4">
-                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
-                                <li class="mb-2">⏱️ 1 Hour Studio Session</li>
-                                <li class="mb-2">💡 Professional Studio Lighting</li>
-                                <li class="mb-2">🖼️ 15 Premium Edited Photos</li>
-                                <li class="mb-2">🎭 Multiple Backdrop Choices</li>
-                                <li class="mb-2">💾 High-Resolution Digital Prints</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            @foreach (var service in services)
+            {
+                <div class="col-lg-4 col-md-6">
 
-            <div class="col-lg-4 col-md-6">
-                <div class="card modern-pricing-card shadow text-center h-100">
-                    <div class="card-body py-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="package-badge mb-3">👤 Model Shoots</div>
-                            <h3 class="display-6 fw-bold text-white mb-3">₹7,999</h3>
-                            <hr class="border-light opacity-25 mb-4">
-                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
-                                <li class="mb-2">⏱️ 2 Hour Shoot</li>
-                                <li class="mb-2">🖼️ 25 Premium Edited Photos</li>
-                                <li class="mb-2">👗 Multiple Outfit Changes Allowed</li>
-                                <li class="mb-2">💼 Portfolio-Ready Comp-Card Images</li>
-                                <li class="mb-2">📱 Social Media Optimization Crop</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                    <div class="card modern-pricing-card shadow text-center h-100">
 
-            <div class="col-lg-4 col-md-6">
-                <div class="card modern-pricing-card shadow text-center h-100">
-                    <div class="card-body py-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="package-badge mb-3">💍 Wedding Photography</div>
-                            <h3 class="display-6 fw-bold text-white mb-3">₹49,999</h3>
-                            <hr class="border-light opacity-25 mb-4">
-                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
-                                <li class="mb-2">⏱️ Full-Day Coverage (8-10 Hours)</li>
-                                <li class="mb-2">🖼️ 300+ Custom Edited Photos</li>
-                                <li class="mb-2">👑 Exclusive Bride & Groom Portraits</li>
-                                <li class="mb-2">👨‍👩‍👧 Comprehensive Family Photography</li>
-                                <li class="mb-2">🌐 Secure Online Presentation Gallery</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                        <div class="card-body py-4 d-flex flex-column justify-content-between">
 
-            <div class="col-lg-4 col-md-6">
-                <div class="card modern-pricing-card shadow text-center h-100">
-                    <div class="card-body py-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="package-badge mb-3">❤️ Pre-Wedding Shoots</div>
-                            <h3 class="display-6 fw-bold text-white mb-3">₹19,999</h3>
-                            <hr class="border-light opacity-25 mb-4">
-                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
-                                <li class="mb-2">⏱️ 4-5 Hour Outdoor Shoot Session</li>
-                                <li class="mb-2">🖼️ 50 Masterfully Edited Photos</li>
-                                <li class="mb-2">📍 Up to 2 Scenic Locations</li>
-                                <li class="mb-2">👗 Up to 3 Outfit Dynamic Changes</li>
-                                <li class="mb-2">🛸 Cinematic Drone Shots (Optional)</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                            <div>
 
-            <div class="col-lg-4 col-md-6">
-                <div class="card modern-pricing-card shadow text-center h-100">
-                    <div class="card-body py-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="package-badge mb-3">🎉 Event Photography</div>
-                            <h3 class="display-6 fw-bold text-white mb-3">₹9,999</h3>
-                            <hr class="border-light opacity-25 mb-4">
-                            <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
-                                <li class="mb-2">⏱️ Up to 4 Hours Coverage</li>
-                                <li class="mb-2">🖼️ 100+ Pro Edited High-Res Photos</li>
-                                <li class="mb-2">📸 Spontaneous Candid Photography</li>
-                                <li class="mb-2">👥 Formatted Group & Stage Photos</li>
-                                <li class="mb-2">⚡ Quick Turnaround Post Delivery</li>
-                            </ul>
+                                <div class="package-badge mb-3">
+                                    @service.Icon @service.Title
+                                </div>
+
+                                <h3 class="display-6 fw-bold text-white mb-3">
+                                    @service.Price
+                                </h3>
+
+                                <hr class="border-light opacity-25 mb-4" />
+
+                                <ul class="list-unstyled text-light-gray text-start px-3 mb-4">
+
+                                    @foreach (var feature in service.Features)
+                                    {
+                                        <li class="mb-2">
+                                            @feature
+                                        </li>
+                                    }
+
+                                </ul>
+
+                            </div>
+
                         </div>
+
                     </div>
+
                 </div>
-            </div>
+            }
+
         </div>
+
     </div>
+
 </div>
 
+
+<!-- CONTACT SECTION -->
+
 <div class="container py-4 my-4" id="contact">
+
     <div class="row justify-content-center">
+
         <div class="col-xl-10 col-lg-11">
+
             <div class="row g-5 align-items-start">
-                <!-- Contact Information -->
+
+
+                <!-- CONTACT INFORMATION -->
+
                 <div class="col-md-5">
 
                     <div class="text-uppercase text-muted fw-bold mb-2"
@@ -268,15 +355,15 @@
 
                     </div>
 
-                    <!-- Heading -->
                     <h2 class="fw-bold text-dark mb-3"
-                        style="font-size: 2.2rem; letter-spacing: -0.8px; line-height: 1.3;">
+                        style="font-size: 2.2rem;
+                        letter-spacing: -0.8px;
+                        line-height: 1.3;">
 
                         Tell us what you're planning.
 
                     </h2>
 
-                    <!-- Description -->
                     <p class="text-secondary mb-5"
                        style="font-size: 1.05rem; line-height: 1.8;">
 
@@ -286,7 +373,9 @@
 
                     </p>
 
+
                     <!-- WhatsApp -->
+
                     <div class="mb-5">
 
                         <div class="text-uppercase text-muted fw-bold mb-2"
@@ -296,13 +385,13 @@
 
                         </div>
 
-                        <a href="https://wa.me/919113669561"
+                        <a href="https://wa.me/917619151507"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="text-dark text-decoration-none fw-semibold d-block mb-2"
                            style="font-size: 1.4rem;">
 
-                            +91 91136 69561
+                            +91 76191 51507
 
                         </a>
 
@@ -316,7 +405,9 @@
 
                     </div>
 
+
                     <!-- Instagram -->
+
                     <div class="mb-5">
 
                         <div class="text-uppercase text-muted fw-bold mb-2"
@@ -326,19 +417,21 @@
 
                         </div>
 
-                        <a href="https://www.instagram.com/svm_photography/"
+                        <a href="https://www.instagram.com/sk__fotography/"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="text-dark text-decoration-none fw-semibold"
                            style="font-size: 1.3rem;">
 
-                            @@svm_photography
+                            @@sk__fotography
 
                         </a>
 
                     </div>
 
+
                     <!-- Studio -->
+
                     <div class="mb-4">
 
                         <div class="text-uppercase text-muted fw-bold mb-2"
@@ -367,10 +460,15 @@
 
                 </div>
 
-                <div class="col-md-7 border-start-md ps-md-5" style="border-color: rgba(0,0,0,0.08) !important;">
 
+                <!-- ENQUIRY FORM -->
+
+                <div class="col-md-7 border-start-md ps-md-5"
+                     style="border-color: rgba(0,0,0,0.08) !important;">
 
                     <form id="portfolioContactForm">
+
+                        <!-- Validation Error -->
 
                         <div id="formError"
                              class="text-danger small mb-3"
@@ -378,16 +476,19 @@
                              hidden>
                         </div>
 
+
                         <!-- Full Name and Phone Number -->
+
                         <div class="row">
 
-                            <!-- Full Name -->
                             <div class="col-md-6 mb-4">
 
                                 <label for="clientName"
                                        class="form-label text-secondary small mb-1"
                                        style="font-size: 0.85rem;">
+
                                     Full Name
+
                                 </label>
 
                                 <input type="text"
@@ -401,13 +502,14 @@
 
                             </div>
 
-                            <!-- Phone Number -->
                             <div class="col-md-6 mb-4">
 
                                 <label for="clientPhone"
                                        class="form-label text-secondary small mb-1"
                                        style="font-size: 0.85rem;">
+
                                     Phone Number
+
                                 </label>
 
                                 <input type="tel"
@@ -428,13 +530,17 @@
 
                         </div>
 
+
                         <!-- Enquiry Type -->
+
                         <div class="mb-4">
 
                             <label for="clientService"
                                    class="form-label text-secondary small mb-1"
                                    style="font-size: 0.85rem;">
+
                                 Enquiry Type
+
                             </label>
 
                             <select id="clientService"
@@ -447,25 +553,18 @@
                                     Select an enquiry type
                                 </option>
 
-                                <option>Wedding Photography</option>
-                                <option>Pre-Wedding Photography</option>
-                                <option>Cinematic Photography</option>
-                                <option>Studio Photography</option>
-                                <option>Model Shoots</option>
-                                <option>Event Photography</option>
-                                <option>Birthday Photography</option>
-                                <option>Baby Photography</option>
-                                <option>Photography Course</option>
-                                <option>Videography Course</option>
-                                <option>Photo Editing Course</option>
-                                <option>General Enquiry</option>
-                                <option>Other</option>
+                                @foreach (var enquiryType in enquiryTypes)
+                                {
+                                    <option>@enquiryType</option>
+                                }
 
                             </select>
 
                         </div>
 
+
                         <!-- Event or Course Details -->
+
                         <div class="mb-4">
 
                             <label for="eventDetails"
@@ -486,13 +585,17 @@
 
                         </div>
 
+
                         <!-- Message -->
+
                         <div class="mb-4">
 
                             <label for="clientMessage"
                                    class="form-label text-secondary small mb-1"
                                    style="font-size: 0.85rem;">
+
                                 Message
+
                             </label>
 
                             <textarea id="clientMessage"
@@ -506,10 +609,11 @@
 
                         </div>
 
+
                         <!-- Action Buttons -->
+
                         <div class="d-flex flex-wrap gap-3 pt-2">
 
-                            <!-- Review Enquiry -->
                             <button type="submit"
                                     class="btn btn-dark rounded-pill px-4 py-3 text-uppercase fw-bold"
                                     style="letter-spacing: 1px; font-size: 0.8rem;">
@@ -518,7 +622,6 @@
 
                             </button>
 
-                            <!-- Direct WhatsApp -->
                             <button type="button"
                                     id="directWhatsAppBtn"
                                     class="btn btn-outline-dark rounded-pill px-4 py-3 text-uppercase fw-bold"
@@ -533,13 +636,14 @@
                     </form>
 
 
-                    <!--REVIEW ENQUIRY PAGE-->
+                    <!-- REVIEW ENQUIRY -->
 
                     <section id="enquiryReview"
                              aria-labelledby="reviewHeading"
                              hidden>
 
                         <!-- Review Heading -->
+
                         <div class="mb-4">
 
                             <p class="text-uppercase text-secondary fw-bold mb-2"
@@ -560,10 +664,13 @@
 
                         </div>
 
+
                         <!-- Client Information -->
+
                         <div class="row g-4 mb-4">
 
                             <!-- Enquiry Type -->
+
                             <div class="col-12 col-sm-6">
 
                                 <div class="text-uppercase text-secondary fw-bold mb-2"
@@ -579,7 +686,9 @@
 
                             </div>
 
+
                             <!-- Full Name -->
+
                             <div class="col-12 col-sm-6">
 
                                 <div class="text-uppercase text-secondary fw-bold mb-2"
@@ -595,7 +704,9 @@
 
                             </div>
 
+
                             <!-- Phone Number -->
+
                             <div class="col-12 col-sm-6">
 
                                 <div class="text-uppercase text-secondary fw-bold mb-2"
@@ -611,7 +722,9 @@
 
                             </div>
 
-                            <!-- Event or Course Details -->
+
+                            <!-- Event Details -->
+
                             <div class="col-12 col-sm-6">
 
                                 <div class="text-uppercase text-secondary fw-bold mb-2"
@@ -629,7 +742,9 @@
 
                         </div>
 
+
                         <!-- WhatsApp Message Preview -->
+
                         <div class="border rounded-3 p-4 mb-4">
 
                             <div class="text-uppercase text-secondary fw-bold mb-3"
@@ -641,14 +756,17 @@
 
                             <div id="reviewMessage"
                                  class="text-dark text-start text-break"
-                                 style="white-space: pre-wrap; line-height: 1.8; font-size: 1rem;"></div>
+                                 style="white-space: pre-wrap;
+                            line-height: 1.8;
+                            font-size: 1rem;"></div>
 
                         </div>
 
+
                         <!-- Review Action Buttons -->
+
                         <div class="d-flex flex-wrap gap-3 pt-2">
 
-                            <!-- Send via WhatsApp -->
                             <button type="button"
                                     id="sendEnquiry"
                                     class="btn btn-dark rounded-pill px-4 py-3 text-uppercase fw-bold"
@@ -658,7 +776,6 @@
 
                             </button>
 
-                            <!-- Back to Enquiry -->
                             <button type="button"
                                     id="editEnquiry"
                                     class="btn btn-outline-dark rounded-pill px-4 py-3 text-uppercase fw-bold"
@@ -673,17 +790,28 @@
                     </section>
 
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
 
+
+<!-- SCROLL TO TOP BUTTON -->
 
 <button id="scrollToTopBtn"
         type="button"
         aria-label="Scroll to top"
         class="btn btn-dark shadow-lg rounded-circle position-fixed d-none"
-        style="bottom: 80px; right: 20px; width: 50px; height: 50px; z-index: 1050; transition: all 0.3s ease;">
+        style="bottom: 80px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    z-index: 1050;
+    transition: all 0.3s ease;">
 
     <svg xmlns="http://www.w3.org/2000/svg"
          width="24"
@@ -699,7 +827,6 @@
 
 </button>
 
-
 @section Scripts {
 
     <script>
@@ -708,71 +835,85 @@
 
             // WhatsApp Configuration
 
-            const ownerNumber = "91988888888";
-
-            const businessName = "SVM PHOTOGRAPHY";
-
-
-            // Get Form Elements
-
-            const bookingForm =
-                document.getElementById("portfolioContactForm");
-
-            const phoneInput =
-                document.getElementById("clientPhone");
-
-            const enquiryReview =
-                document.getElementById("enquiryReview");
-
-            const reviewMessage =
-                document.getElementById("reviewMessage");
-
-            const sendEnquiry =
-                document.getElementById("sendEnquiry");
-
-            const editEnquiry =
-                document.getElementById("editEnquiry");
-
-            const directWhatsAppBtn =
-                document.getElementById("directWhatsAppBtn");
-
-            const topBtn =
-                document.getElementById("scrollToTopBtn");
+            const ownerNumber = "917619151507";
+            const businessName = "SK PHOTOGRAPHY";
 
 
-            // Safely Read Form Values
+            // Form Elements
+
+            const bookingForm = document.getElementById("portfolioContactForm");
+            const phoneInput = document.getElementById("clientPhone");
+            const formError = document.getElementById("formError");
+
+
+            // Review Elements
+
+            const enquiryReview = document.getElementById("enquiryReview");
+            const reviewMessage = document.getElementById("reviewMessage");
+            const reviewHeading = document.getElementById("reviewHeading");
+
+
+            // Action Buttons
+
+            const sendEnquiry = document.getElementById("sendEnquiry");
+            const editEnquiry = document.getElementById("editEnquiry");
+            const directWhatsAppBtn = document.getElementById("directWhatsAppBtn");
+            const topBtn = document.getElementById("scrollToTopBtn");
+
+
+            // Read Form Values
 
             function getFieldValue(id = "") {
 
                 const element = document.getElementById(id);
 
-                if (element instanceof HTMLInputElement ||
+                if (
+                    element instanceof HTMLInputElement ||
                     element instanceof HTMLSelectElement ||
-                    element instanceof HTMLTextAreaElement) {
-
+                    element instanceof HTMLTextAreaElement
+                ) {
                     return element.value.trim();
-
                 }
 
                 return "";
             }
 
 
-            // Set Review Field Values
+            // Set Review Values
 
             function setReviewValue(id = "", value = "") {
 
                 const element = document.getElementById(id);
 
                 if (element instanceof HTMLElement) {
-
                     element.textContent = value;
-
                 }
             }
 
 
-            // Phone Number Validation
+            // Display Validation Error
+
+            function showFormError(message = "") {
+
+                if (formError) {
+                    formError.textContent = message;
+                    formError.hidden = false;
+                }
+            }
+
+
+            // Clear Validation Error
+
+            function clearFormError() {
+
+                if (formError) {
+                    formError.hidden = true;
+                    formError.textContent = "";
+                }
+            }
+
+
+            // Phone Number Input Validation
 
             if (phoneInput instanceof HTMLInputElement) {
 
@@ -783,7 +924,6 @@
                         .slice(0, 10);
 
                 });
-
             }
 
 
@@ -792,21 +932,19 @@
             function openWhatsApp(message = "") {
 
                 const whatsappUrl =
-                    "https://wa.me/" +
-                    ownerNumber +
-                    "?text=" +
-                    encodeURIComponent(message);
+                    `https://wa.me/${ownerNumber}?text=${encodeURIComponent(message)}`;
 
                 window.location.href = whatsappUrl;
-
             }
 
 
             // Review Enquiry Form
 
-            if (bookingForm instanceof HTMLFormElement &&
+            if (
+                bookingForm instanceof HTMLFormElement &&
                 enquiryReview instanceof HTMLElement &&
-                reviewMessage instanceof HTMLElement) {
+                reviewMessage instanceof HTMLElement
+            ) {
 
                 bookingForm.addEventListener("submit", function (event) {
 
@@ -815,45 +953,30 @@
 
                     // Collect Form Values
 
-                    const clientName =
-                        getFieldValue("clientName");
+                    const clientName = getFieldValue("clientName");
+                    const clientPhone = getFieldValue("clientPhone");
+                    const clientService = getFieldValue("clientService");
+                    const eventDetails = getFieldValue("eventDetails");
+                    const clientMessage = getFieldValue("clientMessage");
 
-                    const clientPhone =
-                        getFieldValue("clientPhone");
 
-                    const clientService =
-                        getFieldValue("clientService");
+                    // Clear Previous Errors
 
-                    const eventDetails =
-                        getFieldValue("eventDetails");
-
-                    const clientMessage =
-                        getFieldValue("clientMessage");
+                    clearFormError();
 
 
                     // Required Field Validation
 
-                    const formError =
-                        document.getElementById("formError");
-
-                    if (formError) {
-                        formError.hidden = true;
-                        formError.textContent = "";
-                    }
-
-                    if (!clientName ||
+                    if (
+                        !clientName ||
                         !clientPhone ||
                         !clientService ||
-                        !clientMessage) {
+                        !clientMessage
+                    ) {
 
-                        if (formError) {
-
-                            formError.textContent =
-                                "Please fill in all required fields.";
-
-                            formError.hidden = false;
-
-                        }
+                        showFormError(
+                            "Please fill in all required fields."
+                        );
 
                         return;
                     }
@@ -865,14 +988,9 @@
 
                     if (!mobilePattern.test(clientPhone)) {
 
-                        if (formError) {
-
-                            formError.textContent =
-                                "Please enter a valid 10-digit mobile number.";
-
-                            formError.hidden = false;
-
-                        }
+                        showFormError(
+                            "Please enter a valid 10-digit mobile number."
+                        );
 
                         phoneInput?.focus();
 
@@ -893,9 +1011,7 @@
                         "",
 
                         `Enquiry Type: ${clientService}`,
-
                         `Name: ${clientName}`,
-
                         `Phone: +91 ${clientPhone}`,
 
                         ...(eventDetails
@@ -905,7 +1021,6 @@
                         "",
 
                         "Message:",
-
                         clientMessage,
 
                         "",
@@ -915,27 +1030,12 @@
                     ].join("\n");
 
 
-                    // Populate Review Page
+                    // Populate Review Information
 
-                    setReviewValue(
-                        "reviewType",
-                        clientService
-                    );
-
-                    setReviewValue(
-                        "reviewName",
-                        clientName
-                    );
-
-                    setReviewValue(
-                        "reviewPhone",
-                        "+91 " + clientPhone
-                    );
-
-                    setReviewValue(
-                        "reviewDetails",
-                        eventDetails || "—"
-                    );
+                    setReviewValue("reviewType", clientService);
+                    setReviewValue("reviewName", clientName);
+                    setReviewValue("reviewPhone", "+91 " + clientPhone);
+                    setReviewValue("reviewDetails", eventDetails || "—");
 
                     reviewMessage.textContent = message;
 
@@ -943,61 +1043,55 @@
                     // Display Review Page
 
                     bookingForm.hidden = true;
-
                     enquiryReview.hidden = false;
 
-                    const reviewHeading =
-                        document.getElementById("reviewHeading");
+
+                    // Focus Review Heading
 
                     if (reviewHeading instanceof HTMLElement) {
 
                         reviewHeading.focus({
                             preventScroll: true
                         });
-
                     }
 
+
+                    // Scroll to Review Page
+
                     enquiryReview.scrollIntoView({
-
                         behavior: "smooth",
-
                         block: "start"
-
                     });
 
                 });
 
+
+                // Back to Enquiry
 
                 if (editEnquiry instanceof HTMLButtonElement) {
 
                     editEnquiry.addEventListener("click", function () {
 
                         enquiryReview.hidden = true;
-
                         bookingForm.hidden = false;
 
-                        const nameInput =
-                            document.getElementById("clientName");
+                        const nameInput = document.getElementById("clientName");
 
                         if (nameInput instanceof HTMLInputElement) {
 
                             nameInput.focus({
                                 preventScroll: true
                             });
-
                         }
 
                         bookingForm.scrollIntoView({
-
                             behavior: "smooth",
-
                             block: "start"
-
                         });
 
                     });
-
                 }
+
 
                 // Send via WhatsApp
 
@@ -1005,8 +1099,7 @@
 
                     sendEnquiry.addEventListener("click", function () {
 
-                        const message =
-                            reviewMessage.textContent?.trim() || "";
+                        const message = reviewMessage.textContent?.trim() || "";
 
                         if (!message) {
 
@@ -1018,10 +1111,11 @@
                         openWhatsApp(message);
 
                     });
-
                 }
             }
 
+
+            // Direct WhatsApp Chat
 
             if (directWhatsAppBtn instanceof HTMLButtonElement) {
 
@@ -1029,7 +1123,7 @@
 
                     const directMessage = [
 
-                        `Hello ${businessName},`,
+                        `Hi ${businessName},`,
 
                         "",
 
@@ -1048,7 +1142,6 @@
                     openWhatsApp(directMessage);
 
                 });
-
             }
 
 
@@ -1059,13 +1152,10 @@
                 const updateScrollButton = () => {
 
                     if (window.scrollY > 400) {
-
                         topBtn.classList.remove("d-none");
-
-                    } else {
-
+                    }
+                    else {
                         topBtn.classList.add("d-none");
-
                     }
 
                 };
@@ -1088,6 +1178,7 @@
                 });
 
             }
+
         });
 
     </script>
