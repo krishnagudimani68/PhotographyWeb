@@ -1,0 +1,271 @@
+﻿@page "{id}"
+@model PhotographyWeb.Pages.ServiceDetailsModel
+@{
+    ViewData["Title"] = Model.Service.Title + " - SK Photography";
+}
+<div class="service-details-page">
+
+    <!-- SERVICE INTRODUCTION -->
+    <section class="service-detail-intro">
+        <div class="service-container">
+            <a asp-page="/Index"
+               asp-fragment="services"
+               class="service-back-link">
+                ← Back to Services
+            </a>
+            <div class="service-detail-intro-grid">
+                <!-- Service Content -->
+                <div class="service-detail-intro-content">
+                    <h1>@Model.Service.Title</h1>
+                    <div class="service-heading-line"></div>
+                    <p>
+                        @Model.Service.Description
+                    </p>
+                    <div class="service-price-label">
+                        Package Starts At
+                    </div>
+                    <div class="service-booking-price">
+                        @Model.Service.Price
+                    </div>
+                    <a asp-page="/Index"
+                       asp-fragment="contact"
+                       class="service-book-btn">
+                        Book This Service
+                    </a>
+                </div>
+                <!-- Service Cover Image -->
+                <div class="service-detail-cover">
+                    <img src="@Url.Content("~" + Model.Service.Image)"
+                         alt="@Model.Service.Title" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGE FEATURES -->
+    <section class="service-included-section">
+        <div class="service-container">
+            <div class="service-section-heading">
+                <h2>What's Included</h2>
+                <div class="service-heading-line"></div>
+            </div>
+            <div class="service-included-grid">
+                @foreach (var feature in Model.Service.Features)
+                {
+                    <div class="service-included-card">
+                        <h3>@feature</h3>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICE PHOTO GALLERY -->
+    <section id="serviceGallery"
+             class="service-gallery-section">
+        <div class="service-container">
+            <div class="service-section-heading">
+                <h2>@Model.Service.Title Gallery</h2>
+                <div class="service-heading-line"></div>
+                @if (Model.HasGalleryPhotos)
+                {
+                    <p>
+                        Explore our photography collection.
+                        Select a photograph for a full-size view.
+                    </p>
+                }
+                else
+                {
+                    <p>
+                        More gallery photographs will be added soon.
+                    </p>
+                }
+            </div>
+            <div class="service-photo-gallery">
+                @for (int i = 0; i < Model.GalleryImages.Count; i++)
+                {
+                    var imageUrl =
+                        Url.Content("~" + Model.GalleryImages[i]);
+                    <button type="button"
+                            class="service-gallery-item"
+                            data-gallery-image="@imageUrl"
+                            aria-label="View photograph @(i + 1)">
+                        <img src="@imageUrl"
+                             alt="@Model.Service.Title - Photograph @(i + 1)"
+                             loading="lazy" />
+                    </button>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section class="service-booking-section">
+        <div class="service-container text-center">
+            <h2>Book @Model.Service.Title</h2>
+            <p>
+                Get in touch to discuss your preferred dates
+                and photography requirements.
+            </p>
+            <div class="service-booking-price">
+                @Model.Service.Price
+            </div>
+            <div class="service-booking-actions">
+                <a asp-page="/Index"
+                   asp-fragment="contact"
+                   class="service-book-btn">
+                    Book This Service
+                </a>
+                <a asp-page="/Index"
+                   asp-fragment="services"
+                   class="service-view-btn">
+                    Back to Services
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- FULLSCREEN PHOTO VIEWER -->
+<dialog id="serviceLightbox"
+        class="service-lightbox"
+        aria-label="Full-size photography preview">
+    <button type="button"
+            id="closeServiceLightbox"
+            class="service-lightbox-close"
+            aria-label="Close image"
+            autofocus>
+        &times;
+    </button>
+    <button type="button"
+            id="previousServiceImage"
+            class="service-lightbox-prev"
+            aria-label="Previous photograph">
+        &#10094;
+    </button>
+    <img id="serviceLightboxImage"
+         alt="Full-size photograph" />
+    <button type="button"
+            id="nextServiceImage"
+            class="service-lightbox-next"
+            aria-label="Next photograph">
+        &#10095;
+    </button>
+    <div id="serviceImageCounter"
+         class="service-image-counter"
+         aria-live="polite">
+    </div>
+</dialog>
+
+<!-- GALLERY JAVASCRIPT -->
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const galleryItems = Array.from(
+                document.querySelectorAll(".service-gallery-item")
+            );
+            const lightbox =
+                document.getElementById("serviceLightbox");
+            const lightboxImage =
+                document.getElementById("serviceLightboxImage");
+            const closeButton =
+                document.getElementById("closeServiceLightbox");
+            const previousButton =
+                document.getElementById("previousServiceImage");
+            const nextButton =
+                document.getElementById("nextServiceImage");
+            const counter =
+                document.getElementById("serviceImageCounter");
+            if (!galleryItems.length || !lightbox) return;
+            let currentIndex = 0;
+            let openingItem = null;
+
+            // Display Selected Photograph
+            function showImage(index) {
+                currentIndex =
+                    (index + galleryItems.length) %
+                    galleryItems.length;
+                const selectedItem =
+                    galleryItems[currentIndex];
+                const selectedImage =
+                    selectedItem.querySelector("img");
+                lightboxImage.src =
+                    selectedItem.dataset.galleryImage;
+                lightboxImage.alt =
+                    selectedImage.alt;
+                counter.textContent =
+                    `${currentIndex + 1} / ${galleryItems.length}`;
+            }
+
+            // Open Fullscreen Viewer
+            function openLightbox(index) {
+                openingItem = galleryItems[index];
+                showImage(index);
+                previousButton.hidden = galleryItems.length < 2;
+                nextButton.hidden = galleryItems.length < 2;
+                lightbox.showModal();
+                document.body.classList.add(
+                    "service-lightbox-open"
+                );
+            }
+
+            // Close Viewer
+            function closeLightbox() {
+                if (lightbox.open) {
+                    lightbox.close();
+                }
+            }
+
+            // Gallery Image Click
+            galleryItems.forEach((item, index) => {
+                item.addEventListener("click", function () {
+                    openLightbox(index);
+                });
+            });
+
+            // Close Button
+            closeButton.addEventListener(
+                "click",
+                closeLightbox
+            );
+
+            // Previous Image
+            previousButton.addEventListener("click", function () {
+                showImage(currentIndex - 1);
+            });
+
+            // Next Image
+            nextButton.addEventListener("click", function () {
+                showImage(currentIndex + 1);
+            });
+
+            // Close When Clicking Background
+            lightbox.addEventListener("click", function (event) {
+                if (event.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            // Keyboard Navigation
+            lightbox.addEventListener("keydown", function (event) {
+                if (event.key === "ArrowLeft") {
+                    event.preventDefault();
+                    showImage(currentIndex - 1);
+                }
+                if (event.key === "ArrowRight") {
+                    event.preventDefault();
+                    showImage(currentIndex + 1);
+                }
+            });
+
+            // Restore Page After Closing
+            lightbox.addEventListener("close", function () {
+                document.body.classList.remove(
+                    "service-lightbox-open"
+                );
+                lightboxImage.removeAttribute("src");
+                openingItem?.focus();
+            });
+        });
+    </script>
+}

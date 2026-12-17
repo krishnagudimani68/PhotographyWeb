@@ -1,158 +1,355 @@
 ﻿@page
-@model ViewPortfolioModel
+@model PhotographyWeb.Pages.ViewPortfolioModel
 @{
     ViewData["Title"] = "SK Photography - Our Portfolio";
 }
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<!-- PORTFOLIO PAGE -->
+<div class="portfolio-exhibition">
 
-<div class="container-fluid py-5 px-3 px-md-5">
-    <!-- Centered Elegant Title Section -->
-    <div class="text-center mb-5">
-        <h1 class="fw-bold text-dark mb-2" style="font-size: 2.3rem; letter-spacing: -0.5px;">Our Portfolio</h1>
-        <p class="text-muted mx-auto small text-uppercase" style="max-width: 600px; letter-spacing: 2px; font-size: 0.75rem;">
-            Curated Moments & Captured Frames
-        </p>
-        <hr class="mx-auto my-3" style="width: 40px; border-top: 2px solid #222; opacity: 1;" />
-    </div>
+    <!-- PORTFOLIO INTRODUCTION -->
+    <section class="portfolio-intro portfolio-banner">
+        <div class="portfolio-intro-container">
+            <div class="portfolio-heading-line"></div>
+            <h1>Our Portfolio</h1>
+            <p>
+                A collection of moments, emotions and stories
+                captured through our lens. Explore our photography
+                across weddings, cinematic shoots, portraits,
+                studio sessions and special occasions.
+            </p>
+        </div>
+    </section>
 
-    <!-- Simple Uniform-Height Dynamic-Width Grid (Right-to-Left) -->
-    <div class="portfolio-uniform-row-grid">
+    <!-- PORTFOLIO FILTERS AND GALLERY -->
+    <section class="portfolio-gallery-section">
+        <div class="portfolio-gallery-container">
+            <!-- SERVICE FILTER TABS -->
+            <div class="portfolio-filter-bar"
+                 role="group"
+                 aria-label="Filter portfolio by service">
+                <!-- All Photos -->
+                <button type="button"
+                        class="portfolio-filter-tab active"
+                        data-filter="all"
+                        aria-pressed="true">
+                    All
+                </button>
+                <!-- Dynamic Service Tabs -->
+                @foreach (var service in Model.Services)
+                {
+                    var tabLabel = service.Id switch
+                    {
+                        "cinematic" => "Cinematic",
+                        "studio" => "Studio",
+                        "model" => "Model Shoots",
+                        "wedding" => "Weddings",
+                        "prewedding" => "Pre-Weddings",
+                        "event" => "Events",
+                        _ => service.Title
+                    };
+                    <button type="button"
+                            class="portfolio-filter-tab"
+                            data-filter="@service.Id"
+                            aria-pressed="false">
+                        @tabLabel
+                    </button>
+                }
 
-        <!-- Row Elements (Automatically balances width based on original ratios) -->
-        <div class="portfolio-uniform-item"><img src="/images/vp1.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp2.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp3.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp4.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp5.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp6.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp7.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp8.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp9.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp10.jpeg" alt="Portfolio Image" /></div>
+            </div>
+            <!-- Photograph Counter -->
+            <p id="portfolioPhotoCount"
+               class="portfolio-photo-count"
+               aria-live="polite">
+                Showing @Model.Photos.Count of
+                @Model.Photos.Count photographs
+            </p>
 
-        <div class="portfolio-uniform-item"><img src="/images/vp11.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp12.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp13.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp14.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp15.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp16.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp17.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp18.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp19.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp20.jpeg" alt="Portfolio Image" /></div>
-
-        <div class="portfolio-uniform-item"><img src="/images/vp21.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp22.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp23.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp24.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp25.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp26.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp27.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp28.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp29.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp30.jpeg" alt="Portfolio Image" /></div>
-
-        <div class="portfolio-uniform-item"><img src="/images/vp31.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp32.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp33.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp34.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp35.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp39.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp40.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp41.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp42.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp36.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp37.jpeg" alt="Portfolio Image" /></div>
-        <div class="portfolio-uniform-item"><img src="/images/vp38.jpeg" alt="Portfolio Image" /></div>
-    </div>
+            <!-- PHOTOGRAPHY GRID -->
+            <div id="portfolioPhotoGrid"
+                 class="portfolio-photo-grid">
+                @foreach (var photo in Model.Photos)
+                {
+                    var imageUrl = Url.Content(photo.Url);
+                    <button type="button"
+                            class="portfolio-gallery-item"
+                            data-category="@photo.Category"
+                            data-image="@imageUrl"
+                            aria-label="View @photo.Alt">
+                        <img src="@imageUrl"
+                             alt="@photo.Alt"
+                             loading="lazy"
+                             decoding="async" />
+                        <!-- Image Hover Overlay -->
+                        <span class="portfolio-image-overlay"
+                              aria-hidden="true">
+                            <span>View Photograph</span>
+                        </span>
+                    </button>
+                }
+            </div>
+            <!-- Empty Gallery Message -->
+            <div id="portfolioEmpty"
+                 class="portfolio-empty-message"
+                 hidden>
+                <h3>No photographs yet</h3>
+                <p>
+                    More photographs from this collection
+                    will be added soon.
+                </p>
+            </div>
+        </div>
+    </section>
 </div>
 
-<div id="imageLightbox" class="position-fixed top-0 start-0 w-100 h-100 d-none d-flex align-items-center justify-content-center"
-     style="background: rgba(0, 0, 0, 0.95); z-index: 2000; cursor: zoom-out;">
-
-    <!-- Minimalist Close Icon Button -->
-    <button id="closeLightboxBtn" class="btn btn-link position-absolute text-white text-decoration-none border-0"
-            style="top: 25px; right: 25px; font-size: 2rem; z-index: 2010; opacity: 0.8; transition: opacity 0.2s ease;">
-        <i class="bi bi-x-lg"></i>
+<!-- FULLSCREEN PHOTO LIGHTBOX -->
+<dialog id="portfolioLightbox"
+        class="portfolio-exhibition-lightbox"
+        aria-label="Fullscreen photograph">
+    <!-- Close Button -->
+    <button type="button"
+            id="portfolioCloseBtn"
+            class="portfolio-lightbox-close"
+            aria-label="Close photograph"
+            autofocus>
+        &times;
     </button>
+    <!-- Previous Image -->
+    <button type="button"
+            id="portfolioPrevBtn"
+            class="portfolio-lightbox-prev"
+            aria-label="Previous photograph">
+        &#10094;
+    </button>
+    <!-- Full Size Image -->
+    <img id="portfolioLightboxImage"
+         alt="Full-size photograph" />
+    <!-- Next Image -->
+    <button type="button"
+            id="portfolioNextBtn"
+            class="portfolio-lightbox-next"
+            aria-label="Next photograph">
+        &#10095;
+    </button>
+    <!-- Fullscreen Photo Counter -->
+    <div id="portfolioLightboxCounter"
+         class="portfolio-lightbox-counter"
+         aria-live="polite">
+    </div>
+</dialog>
 
-    <!-- Dynamic Large Target Render Image Container -->
-    <img id="lightboxTargetImg" src="" alt="Fullscreen View" class="img-fluid"
-         style="max-height: 90vh; max-width: 90vw; object-fit: contain; box-shadow: 0 10px 40px rgba(0,0,0,0.8); cursor: default;" />
-</div>
-
-<!-- Floating Scroll to Top Button -->
-<button id="scrollToTopBtn" class="btn btn-dark shadow-lg rounded-circle position-fixed d-none"
-        style="bottom: 80px; right: 20px; width: 50px; height: 50px; z-index: 1050; transition: all 0.3s ease;">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16">
-        <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5z" />
-    </svg>
+<!-- SCROLL TO TOP BUTTON -->
+<button id="portfolioTopButton"
+        type="button"
+        class="portfolio-top-button"
+        aria-label="Scroll to top"
+        hidden>
+    ↑
 </button>
 
+<!-- PORTFOLIO JAVASCRIPT -->
 @section Scripts {
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            const topBtn = document.getElementById("scrollToTopBtn");
 
-            // Monitor scroll position to show/hide the button
-            window.addEventListener("scroll", function () {
-                if (window.scrollY > 400) {
-                    topBtn.classList.remove("d-none");
-                } else {
-                    topBtn.classList.add("d-none");
+            // Filter Buttons
+            const filterButtons = Array.from(
+                document.querySelectorAll(".portfolio-filter-tab")
+            );
+
+            // Gallery Elements
+            const galleryItems = Array.from(
+                document.querySelectorAll(".portfolio-gallery-item")
+            );
+            const photoCount =
+                document.getElementById("portfolioPhotoCount");
+            const emptyMessage =
+                document.getElementById("portfolioEmpty");
+
+            // Lightbox Elements
+            const lightbox =
+                document.getElementById("portfolioLightbox");
+            const lightboxImage =
+                document.getElementById("portfolioLightboxImage");
+            const closeButton =
+                document.getElementById("portfolioCloseBtn");
+            const prevButton =
+                document.getElementById("portfolioPrevBtn");
+            const nextButton =
+                document.getElementById("portfolioNextBtn");
+            const lightboxCounter =
+                document.getElementById("portfolioLightboxCounter");
+
+            // Scroll To Top Button
+            const topButton =
+                document.getElementById("portfolioTopButton");
+
+            // Gallery State
+            let visibleItems = [...galleryItems];
+            let currentIndex = 0;
+            let openingItem = null;
+
+            // FILTER PHOTOGRAPHS
+            function filterPhotos(category) {
+                // Update Active Filter Button
+                filterButtons.forEach(button => {
+                    const isActive =
+                        button.dataset.filter === category;
+                    button.classList.toggle(
+                        "active",
+                        isActive
+                    );
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(isActive)
+                    );
+                });
+                // Show Matching Images
+                galleryItems.forEach(item => {
+                    const shouldShow =
+                        category === "all" ||
+                        item.dataset.category === category;
+                    item.hidden = !shouldShow;
+                });
+                // Update Visible Images
+                visibleItems = galleryItems.filter(
+                    item => !item.hidden
+                );
+                // Update Photograph Counter
+                photoCount.textContent =
+                    `Showing ${visibleItems.length} of ${galleryItems.length} photographs`;
+                // Show Empty Message If Required
+                emptyMessage.hidden =
+                    visibleItems.length !== 0;
+            }
+
+            // FILTER BUTTON EVENTS
+            filterButtons.forEach(button => {
+                button.addEventListener("click", function () {
+                    filterPhotos(
+                        this.dataset.filter
+                    );
+                });
+            });
+
+            // DISPLAY FULLSCREEN PHOTOGRAPH
+            function showImage(index) {
+                if (visibleItems.length === 0) {
+                    return;
+                }
+                currentIndex =
+                    (index + visibleItems.length) %
+                    visibleItems.length;
+                const selectedItem =
+                    visibleItems[currentIndex];
+                const selectedImage =
+                    selectedItem.querySelector("img");
+                lightboxImage.src =
+                    selectedItem.dataset.image;
+                lightboxImage.alt =
+                    selectedImage.alt;
+                // Update Lightbox Counter
+                lightboxCounter.textContent =
+                    `${currentIndex + 1} / ${visibleItems.length}`;
+            }
+
+            // OPEN FULLSCREEN LIGHTBOX
+            function openLightbox(item) {
+                const index =
+                    visibleItems.indexOf(item);
+                if (index < 0) {
+                    return;
+                }
+                openingItem = item;
+                showImage(index);
+                prevButton.hidden =
+                    visibleItems.length < 2;
+                nextButton.hidden =
+                    visibleItems.length < 2;
+                lightbox.showModal();
+                document.body.classList.add(
+                    "portfolio-lightbox-open"
+                );
+            }
+
+            // CLOSE FULLSCREEN LIGHTBOX
+            function closeLightbox() {
+                if (lightbox.open) {
+                    lightbox.close();
+                }
+            }
+
+            // Gallery Click Events
+            galleryItems.forEach(item => {
+                item.addEventListener("click", function () {
+                    openLightbox(item);
+                });
+            });
+
+            // Close Button
+            closeButton.addEventListener(
+                "click",
+                closeLightbox
+            );
+
+            // Previous Photograph
+            prevButton.addEventListener("click", function () {
+                showImage(currentIndex - 1);
+            });
+
+            // Next Photograph
+            nextButton.addEventListener("click", function () {
+                showImage(currentIndex + 1);
+            });
+
+            // Background Click
+            lightbox.addEventListener("click", function (event) {
+                if (event.target === lightbox) {
+                    closeLightbox();
                 }
             });
 
-            // Smoothly glide up to the header when clicked
-            topBtn.addEventListener("click", function () {
+            // Keyboard Navigation
+            lightbox.addEventListener("keydown", function (event) {
+                if (event.key === "ArrowLeft") {
+                    event.preventDefault();
+                    showImage(currentIndex - 1);
+                }
+                if (event.key === "ArrowRight") {
+                    event.preventDefault();
+                    showImage(currentIndex + 1);
+                }
+            });
+
+            // Restore Page After Closing Lightbox
+            lightbox.addEventListener("close", function () {
+                document.body.classList.remove(
+                    "portfolio-lightbox-open"
+                );
+                lightboxImage.removeAttribute("src");
+                openingItem?.focus();
+            });
+
+            // SCROLL TO TOP
+            function updateTopButton() {
+                topButton.hidden =
+                    window.scrollY <= 400;
+            }
+            window.addEventListener(
+                "scroll",
+                updateTopButton,
+                { passive: true }
+            );
+            topButton.addEventListener("click", function () {
                 window.scrollTo({
                     top: 0,
                     behavior: "smooth"
                 });
             });
-            
-            // Image Lightbox Functionality
-            const lightbox = document.getElementById("imageLightbox");
-            const lightboxImg = document.getElementById("lightboxTargetImg");
-            const closeBtn = document.getElementById("closeLightboxBtn");
-            const galleryImages = document.querySelectorAll(".portfolio-uniform-item img");
 
-            // Open Fullscreen Lightbox View on Image Click
-            galleryImages.forEach(img => {
-                img.addEventListener("click", function () {
-                    lightboxImg.src = this.src; // Bind clicked photo source file path
-                    lightbox.classList.remove("d-none"); // Open layout engine wrapper
-                    document.body.style.overflow = "hidden"; // Lock global scroll thread
-                });
-            });
-
-            // Close logic helper execution
-            function closeLightbox() {
-                lightbox.classList.add("d-none");
-                lightboxImg.src = ""; // Flush memory source mapping trace
-                document.body.style.overflow = ""; // Restore parent scroll physics
-            }
-
-            // Bind closing actions
-            closeBtn.addEventListener("click", closeLightbox);
-            lightbox.addEventListener("click", function (e) {
-                // Closes if background overlay is clicked, skips if clicking the image container itself
-                if (e.target !== lightboxImg) {
-                    closeLightbox();
-                }
-            });
-
-            // Esc Key Escape Bind
-            document.addEventListener("keydown", function (e) {
-                if (e.key === "Escape" && !lightbox.classList.contains("d-none")) {
-                    closeLightbox();
-                }
-            });
-
-            // Close Button Opacity Hover Toggles
-            closeBtn.addEventListener("mouseenter", function() { this.style.opacity = "1"; });
-            closeBtn.addEventListener("mouseleave", function() { this.style.opacity = "0.8"; });
+            // Initial Page State
+            filterPhotos("all");
+            updateTopButton();
         });
     </script>
 }

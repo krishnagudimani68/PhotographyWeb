@@ -1,0 +1,80 @@
+﻿@page
+@model PhotographyWeb.Pages.ServicePricingModel
+@{
+    ViewData["Title"] = "Service Pricing - SK Photography";
+}
+
+<div class="service-pricing-page">
+    <!-- Pricing Introduction -->
+    <section class="pricing-page-intro">
+        <div class="pricing-page-intro-container">
+            <div class="pricing-heading-line"></div>
+            <h1>Service Pricing</h1>
+            <p>
+                Discover our photography packages, thoughtfully designed to
+                capture your special moments with creativity and professionalism.
+            </p>
+        </div>
+    </section>
+
+    <!-- Photography Packages -->
+    <section class="pricing-page-section">
+        <div class="pricing-page-container">
+            <div class="pricing-package-grid">
+                @foreach (var service in Model.Services)
+                {
+                    var imageUrl = Url.Content("~" + service.Image);
+
+                    <article class="pricing-package-card" style="--pricing-photo: url('@imageUrl');">
+                        <!-- Service Information -->
+                        <div class="pricing-package-icon">@service.Icon</div>
+                        <h2 class="pricing-package-title">@service.Title</h2>
+                        <p class="pricing-package-description">@service.Description</p>
+
+                        <!-- Package Price -->
+                        <div class="pricing-package-label">Package Price</div>
+                        <div class="pricing-package-price">@service.Price</div>
+                        <div class="pricing-package-divider"></div>
+
+                        <!-- Package Features -->
+                        <ul class="pricing-package-features">
+                            @foreach (var feature in service.Features)
+                            {
+                                <li>@feature</li>
+                            }
+                        </ul>
+
+                        <!-- Package Actions -->
+                        <div class="pricing-package-actions">
+                            <a asp-page="/Index"
+                               asp-fragment="contact"
+                               class="pricing-book-btn">
+                                Book This Service
+                            </a>
+                            <a asp-page="/ServiceDetails"
+                               asp-route-id="@service.Id"
+                               class="pricing-gallery-btn">
+                                View Gallery
+                                <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Package Enquiry -->
+    <section class="pricing-custom-package">
+        <div class="pricing-page-container">
+            <h2>Looking for a Custom Package?</h2>
+            <p>
+                Contact us to discuss your photography requirements,
+                preferred dates and personalized package options.
+            </p>
+            <a asp-page="/Index" asp-fragment="contact" class="pricing-book-btn">
+                Contact Us
+            </a>
+        </div>
+    </section>
+</div>
